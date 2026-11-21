@@ -33,6 +33,26 @@
 .pdf-download-row{display:flex;justify-content:flex-end;padding:8px 12px;background:#07162c;border-bottom:1px solid #155f86}
 .rakion-download{border-color:#62e6ac!important;color:#bbffe0!important}
 @media(max-width:600px){.infographic-modal{padding:4px!important}.infographic-modal-box{width:100%!important;height:98vh!important}.infographic-toolbar{gap:5px}.infographic-toolbar button,.infographic-toolbar a{padding:7px;font-size:11px}}
+
+/* CONSISTENCIA VISUAL: todas las unidades utilizan tarjetas del mismo ancho.
+   Antes auto-fit estiraba las semanas 09–12 a dos columnas. */
+#unidades .unit-weeks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+#unidades .unit-weeks .week-card { min-width: 0; width: 100%; }
+#unidades .unit-weeks .week-content,
+#unidades .unit-weeks .wk-body,
+#unidades .unit-weeks .act-box { min-width: 0; }
+#unidades .unit-weeks .act-item { overflow-wrap: anywhere; }
+@media (max-width: 1050px) {
+  #unidades .unit-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #unidades .unit-weeks { grid-template-columns: minmax(0, 1fr); }
+}
 </style></head>
 
 <body data-role="guest">
@@ -531,14 +551,67 @@ const UNIDADES = [
         ]
     },
     {
-        n: "III", estado: "PRÓXIMAMENTE",
+        n: "III", activa: true, estado: "EN CURSO",
         titulo: "Seguridad Corporativa, Conectividad de Red y Alta Disponibilidad de Datos",
-        desc: "Configuración TCP/IP, control de accesos RBAC, auditorías, automatización de respaldos y planes de contingencia."
+        desc: "Configuración de red y acceso remoto, autenticación, administración de archivos, seguridad, roles, respaldos y monitoreo.",
+        semanas: [
+            { n: 9, titulo: 'Configuración de red, autenticación y conectividad', acts: [
+                    { t: "Actividad 1 · Configuración de red y conectividad remota", items: [
+                        ["Actividad 1 · Configuración de red y conectividad remota", "pdf", "Semana 9/Actividad 1 - CONFIGURACIÓN DE RED Y CONECTIVIDAD REMOTA.pdf"]
+                    ] },
+                    { t: "Actividad 2 · Políticas de autenticación y seguridad", items: [
+                        ["Actividad 2 · Políticas de autenticación y seguridad", "pdf", "Semana 9/Actividad 2 - POLÍTICAS DE AUTENTICACIÓN Y SEGURIDAD.pdf"]
+                    ] },
+                    { t: "Actividad 3 · Validación y pruebas de conectividad", items: [
+                        ["Actividad 3 · Validación y pruebas de conectividad", "pdf", "Semana 9/Actividad 3 - VALIDACIÓN Y PRUEBAS DE CONECTIVIDAD.pdf"]
+                    ] }
+                ] },
+            { n: 10, titulo: 'Administración, seguridad, respaldos y monitoreo', acts: [
+                    { t: "Actividad 1 · Gestión de archivos y modelos de recuperación", items: [
+                        ["Actividad 1 · Gestión de archivos y modelos de recuperación", "pdf", "Semana 10/Actividad 1 - GESTIÓN DE ARCHIVOS Y MODELOS DE RECUPERACIÓN.pdf"]
+                    ] },
+                    { t: "Actividad 2 · Seguridad, roles y asignación de permisos", items: [
+                        ["Actividad 2 · Seguridad, roles y asignación de permisos", "pdf", "Semana 10/Actividad 2 - SEGURIDAD, ROLES Y ASIGNACIÓN DE PERMISOS.pdf"]
+                    ] },
+                    { t: "Actividad 3 · Automatización de respaldos con SQL Server Agent", items: [
+                        ["Actividad 3 · Automatización de respaldos con SQL Server Agent", "pdf", "Semana 10/Actividad 3 - AUTOMATIZACIÓN DE RESPALDOS CON SQL SERVER AGENT.pdf"]
+                    ] },
+                    { t: "Actividad 4 · Monitoreo básico del servidor", items: [
+                        ["Actividad 4 · Monitoreo básico del servidor", "pdf", "Semana 10/Actividad 4 - MONITOREO BÁSICO DEL SERVIDOR.pdf"]
+                    ] }
+                ] },
+            { n: 11, titulo: 'Autenticación, usuarios, roles y control de acceso', acts: [
+                    { t: "Actividad 1 · Identificar el método de autenticación", items: [
+                        ["Actividad 1 · Identificar el método de autenticación", "pdf", "Semana 11/Actividad 1 - IDENTIFICAR EL MÉTODO DE AUTENTICACIÓN.pdf"]
+                    ] },
+                    { t: "Actividad 2 · Creación de login y usuarios de base de datos", items: [
+                        ["Actividad 2 · Creación de login y usuarios de base de datos", "pdf", "Semana 11/Actividad 2 - CREACIÓN DE LOGIN Y USUARIOS DE BASE DE DATOS.pdf"]
+                    ] },
+                    { t: "Actividad 3 · Creación y administración de roles fijos y personalizados", items: [
+                        ["Actividad 3 · Creación y administración de roles fijos y personalizados", "pdf", "Semana 11/Actividad 3 - CREACIÓN Y ADMINISTRACIÓN DE ROLES FIJOS Y PERSONALIZADOS.pdf"]
+                    ] },
+                    { t: "Actividad 4 · Control de acceso mediante GRANT, DENY y REVOKE", items: [
+                        ["Actividad 4 · Control de acceso mediante GRANT, DENY y REVOKE", "pdf", "Semana 11/Actividad 4 - CONTROL DE ACCESO MEDIANTE GRANT, DENY Y REVOKE.pdf"]
+                    ] }
+                ] },
+            { n: 12, titulo: 'Respaldo, copias de seguridad y restauración', acts: [
+                    { t: "Actividad 1 · Fundamentos del respaldo y recuperación", items: [
+                        ["Actividad 1 · Fundamentos del respaldo y recuperación", "pdf", "Semana 12/Actividad 1 - FUNDAMENTOS DEL RESPALDO Y RECUPERACIÓN.pdf"]
+                    ] },
+                    { t: "Actividad 2 · Creación de copias de seguridad", items: [
+                        ["Actividad 2 · Creación de copias de seguridad", "pdf", "Semana 12/Actividad 2 - CREACIÓN DE COPIAS DE SEGURIDAD.pdf"]
+                    ] },
+                    { t: "Actividad 3 · Restauración de bases de datos", items: [
+                        ["Actividad 3 · Restauración de bases de datos", "pdf", "Semana 12/Actividad 3 - RESTAURACIÓN DE BASES DE DATOS.pdf"]
+                    ] }
+                ] }
+        ]
     },
     {
-        n: "IV", estado: "PRÓXIMAMENTE",
-        titulo: "Monitoreo de Servidores, Optimización del Desempeño y Recuperación",
-        desc: "Monitoreo en tiempo real, afinamiento de consultas SQL, tecnología Flashback y sustentación final."
+        n: "IV", activa: false, estado: "PRÓXIMAMENTE",
+        titulo: "Unidad IV · Próximas actividades",
+        desc: "Esta unidad aún no tiene evidencias publicadas.",
+        semanas: []
     }
 ];
 
@@ -676,9 +749,17 @@ const SEMANAS_NOMBRES = {
     5: "Microsoft Azure: cuenta, servidor, tablas y conexión",
     6: "Arquitectura física, almacenamiento y filegroups",
     7: "Almacenamiento y administración de filegroups",
-    8: "Esquemas lógicos e indexación"
+    8: "Esquemas lógicos e indexación",
+    9: "Red, autenticación y conectividad remota",
+    10: "Seguridad, respaldos automatizados y monitoreo",
+    11: "Autenticación, logins, roles y permisos",
+    12: "Copias de seguridad y restauración"
 };
 const EXPLICACIONES = [
+    { keys: [/conectividad remota|configuracion de red|tcp ip|puerto sql/], titulo:"Conectividad SQL Server", texto:"La semana 9 incluye configuración de red y conectividad remota, políticas de autenticación y validación de conexiones. Consulta las actividades 1 a 3 para los procedimientos documentados.", semana:9 },
+    { keys: [/sql server agent|automatizacion de respaldo|monitoreo basico|modelos de recuperacion/], titulo:"Administración de SQL Server", texto:"La semana 10 documenta modelos de recuperación, roles y permisos, automatización de respaldos con SQL Server Agent y monitoreo del servidor.", semana:10 },
+    { keys: [/login|usuario de base de datos|roles fijos|roles personalizados|grant|deny|revoke|metodo de autenticacion/], titulo:"Seguridad y control de acceso", texto:"La semana 11 contiene actividades sobre autenticación, creación de logins y usuarios, roles fijos y personalizados, y control de acceso con GRANT, DENY y REVOKE.", semana:11 },
+    { keys: [/restauracion|restore database|copias de seguridad|backup database|fundamentos del respaldo/], titulo:"Respaldo y restauración", texto:"La semana 12 reúne fundamentos de respaldo y recuperación, creación de copias de seguridad y restauración de bases de datos. Consulta los PDF para los pasos concretos.", semana:12 },
     { keys: [/arquitectura centralizada|centralizada/], titulo:"Arquitectura centralizada", texto:"En una arquitectura centralizada, el almacenamiento y el procesamiento principales residen en un sistema central. Facilita el control, pero requiere planificar disponibilidad y escalabilidad. Material: Unidad I, semana 1, actividad 1.", semana:1 },
     { keys: [/cliente servidor|cliente-servidor/], titulo:"Arquitectura cliente-servidor", texto:"El cliente solicita servicios y el servidor de base de datos atiende consultas y operaciones. Es un modelo habitual para aplicaciones empresariales. Unidad I, semana 1.", semana:1 },
     { keys: [/arquitectura distribuida|distribuida/], titulo:"Arquitectura distribuida", texto:"Distribuye datos o procesamiento entre varios nodos. Exige considerar coordinación, consistencia, redes y tolerancia a fallos. Unidad I, semana 1.", semana:1 },
@@ -689,8 +770,8 @@ const EXPLICACIONES = [
     { keys: [/cadena editorial|editorial/], titulo:"Proyecto Cadena Editorial", texto:"La Unidad I incluye el script CadenaEditorial.sql en la semana 3 y el cuestionario resuelto, script e infografías del cuestionario en la semana 4. Puedes abrir o descargar esas evidencias desde el portafolio.", semana:3 },
     { keys: [/material informatico|empresa material/], titulo:"Empresa de Material Informático", texto:"La semana 3, actividad 2, contiene el script EmpresaMaterialInformatico.sql como evidencia del modelamiento físico.", semana:3 },
     { keys: [/cuestionario|sustentacion|validacion/], titulo:"Cuestionario y validación", texto:"La semana 4 de la Unidad I reúne un cuestionario PDF, un script SQL y veinte infografías de preguntas y respuestas. El contenido detallado se consulta abriendo cada evidencia.", semana:4 },
-    { keys: [/seguridad corporativa|alta disponibilidad|rbac|respaldo|auditoria/], titulo:"Unidad III · Contenido previsto", texto:"La Unidad III está marcada como PRÓXIMAMENTE. Su descripción menciona conectividad TCP/IP, RBAC, auditorías, respaldos y contingencia. Aún no hay semanas o evidencias publicadas en el catálogo.", semana:4 },
-    { keys: [/flashback|monitoreo de servidores|optimizacion del desempeno|recuperacion/], titulo:"Unidad IV · Contenido previsto", texto:"La Unidad IV está marcada como PRÓXIMAMENTE. Se proyectan monitoreo de servidores, afinamiento de consultas y recuperación; todavía no hay evidencias publicadas.", semana:4 },
+    { keys: [/seguridad corporativa|alta disponibilidad|rbac|respaldo|auditoria/], titulo:"Seguridad y administración de SQL Server", texto:"La Unidad III reúne las semanas 9, 10, 11 y 12: conectividad, autenticación, seguridad, respaldos, monitoreo, roles, permisos y restauración.", semana:10 },
+    { keys: [/flashback|monitoreo de servidores|optimizacion del desempeno|recuperacion/], titulo:"Recuperación y administración de accesos", texto:"La Unidad III incluye autenticación, logins, roles, permisos, copias de seguridad y restauración de bases de datos (semanas 9 a 12). La Unidad IV aún no tiene evidencias publicadas.", semana:12 },
     { keys: [/azure sql|azure|nube/], titulo:"Microsoft Azure y Azure SQL", texto:"<strong>Azure</strong> es la plataforma en la nube donde se puede crear un servidor lógico y una base de datos Azure SQL. En la <strong>semana 5</strong> se documentan la cuenta, el servidor, las tablas y la conexión con SSMS. Para conectarse, hay que usar el nombre real del servidor, una autenticación válida y reglas de red apropiadas.", semana:5 },
     { keys: [/ssms|management studio|conexion/], titulo:"Conexión con SQL Server Management Studio", texto:"<strong>SSMS</strong> permite administrar SQL Server y Azure SQL Database. Se indica el servidor, el método de autenticación y las credenciales autorizadas. En Azure se comprueba que el firewall permita la IP del cliente. Consulta la <strong>semana 5, actividad 4</strong>.", semana:5 },
     { keys: [/create table|crear tabla|creacion de tabla|clave primaria|primary key/], titulo:"Creación de tablas", texto:"<strong>CREATE TABLE</strong> define columnas, tipos de datos y restricciones. Una <strong>PRIMARY KEY</strong> identifica cada fila y <strong>FOREIGN KEY</strong> permite relacionar tablas. Consulta la <strong>semana 5, actividad 3</strong> y su manual.", semana:5 },
@@ -787,7 +868,7 @@ function abrirSeccionRakion(id) {
 }
 function menuRakion() {
     return `<strong>CENTRO DE AYUDA · RAKION AI</strong><br>Accede directamente a los materiales del portafolio, consulta contenidos y revisa ejemplos SQL.<br><br>`+
-      [1,2,3,4,5,6,7,8].map(botonSemana).join(' ')+`<br>${enlaceSeccion('trabajos','Todas las unidades')} ${enlaceSeccion('contacto','Contacto')}<br><br><strong>Consultas sugeridas:</strong><br>• «Abre la infografía 8 de la semana 8»<br>• «Muéstrame las arquitecturas de la semana 1»<br>• «¿Qué gestores de bases de datos se estudian en la semana 2?»<br>• «¿Qué scripts SQL hay en la semana 3?»<br>• «Descargar infografía 3 de la semana 4»<br>• «Muéstrame los manuales de la semana 5»<br>• «Explica CREATE SCHEMA con un ejemplo»<br>• «¿Qué diferencia hay entre clustered y nonclustered?»<br>• «¿Cómo conecto Azure SQL con SSMS?»`;
+      Array.from({length:12},(_,i)=>i+1).map(botonSemana).join(' ')+`<br>${enlaceSeccion('trabajos','Todas las unidades')} ${enlaceSeccion('contacto','Contacto')}<br><br><strong>Consultas sugeridas:</strong><br>• «Abre la infografía 8 de la semana 8»<br>• «Muéstrame las arquitecturas de la semana 1»<br>• «¿Qué gestores de bases de datos se estudian en la semana 2?»<br>• «¿Qué scripts SQL hay en la semana 3?»<br>• «Descargar infografía 3 de la semana 4»<br>• «Muéstrame los manuales de la semana 5»<br>• «Muéstrame los PDF de la semana 9»<br>• «Abre la actividad 4 de la semana 11»<br>• «¿Qué contiene la semana 12?»<br>• «Explica CREATE SCHEMA con un ejemplo»<br>• «¿Qué diferencia hay entre clustered y nonclustered?»<br>• «¿Cómo conecto Azure SQL con SSMS?»`;
 }
 const SQL_RAKION=[
  {p:/create schema|crear esquema|esquema logico/,titulo:'Crear un esquema',sql:'CREATE SCHEMA Ventas;\nGO',exp:'Los esquemas organizan objetos y permiten administrar permisos. Antes de crear uno, verifica que no exista.',semana:8},
@@ -827,6 +908,16 @@ function getBotResponse(question) {
         const item=coincidencias.find(x=>new RegExp('(?:infografia|manual)\\s*0?'+num+'\\b').test(normalizar(x.titulo)))||coincidencias[num-1];
         if(item) return `<strong>Archivo localizado:</strong><br>${escaparChat(item.titulo)}<br>${botonEvidencia(n,item.indice,item.titulo)}`;
     }
+    const actMatch=q.match(/\bactividad\s*0?([1-4])\b/);
+    if(n!==null && actMatch && /abr|ver|mostr|busc|llev|ir|encontr|descarg|actividad/.test(q)) {
+        const unit=UNIDADES.find(u=>(u.semanas||[]).some(s=>s.n===n));
+        const sem=unit?.semanas?.find(s=>s.n===n);
+        const actividad=sem?.acts?.[Number(actMatch[1])-1];
+        if(actividad) {
+            const arr=listaEvidenciasConIndice(n).filter(x=>actividad.items.some(it=>it[2]===x.ruta));
+            if(arr.length) return `<strong>Semana ${n} · Actividad ${actMatch[1]}</strong><br>`+arr.map(x=>`<div class="rakion-result"><span>${escaparChat(x.titulo)}</span>${botonEvidencia(n,x.indice,x.titulo)}</div>`).join('');
+        }
+    }
     if(n!==null && /manual|infografia|pdf|evidencia|archivo|lista|todas|contenido|que hay|mostrar|abrir|ver/.test(q)) {
         const tipo=/manual/.test(q)?'manual':/infografia/.test(q)?'img':/pdf/.test(q)?'pdf':null;
         if(tipo) {
@@ -839,7 +930,7 @@ function getBotResponse(question) {
     const unit=q.match(/\bunidad\s*(iv|iii|ii|i|[1-4])\b/);
     if(unit) return resumenUnidad(({'1':'I','2':'II','3':'III','4':'IV'})[unit[1]]||unit[1].toUpperCase());
     if(/cuantas|cantidad|total|resumen|todas las semanas/.test(q)&&/evidencia|infografia|pdf|manual|semana/.test(q)) {
-        return `<strong>RESUMEN GENERAL · UNIDADES I Y II</strong><br>`+[1,2,3,4,5,6,7,8].map(n=>{const a=listaEvidencias(n);return `• Semana ${n}: ${a.filter(x=>x.tipo==='img').length} infografías, ${a.filter(x=>x.tipo==='pdf').length} PDF, ${a.filter(x=>x.tipo==='sql').length} SQL ${botonSemana(n)}`}).join('<br>')+`<br><br>Unidades III y IV: previstas, sin evidencias publicadas.`;
+        return `<strong>RESUMEN GENERAL · UNIDADES I, II, III Y IV</strong><br>`+Array.from({length:12},(_,i)=>i+1).map(n=>{const a=listaEvidencias(n);return `• Semana ${n}: ${a.filter(x=>x.tipo==='img').length} infografías, ${a.filter(x=>x.tipo==='pdf').length} PDF, ${a.filter(x=>x.tipo==='sql').length} SQL ${botonSemana(n)}`}).join('<br>')+`<br><br>Las semanas 9 a 12 contienen nuevos documentos PDF.`;
     }
     if(/sql|consulta|codigo|ejemplo|script|sintaxis|como crear|como consultar/.test(q)) {
         const ej=ejemploSQLRakion(q);
@@ -901,6 +992,8 @@ $('chatForm').addEventListener('submit',function(e){e.preventDefault();sendQuest
     ['Semana 3','Mostrar evidencias semana 3'],['Semana 4','Mostrar evidencias semana 4'],
     ['Semana 5','Mostrar evidencias semana 5'],['Semana 6','Mostrar evidencias semana 6'],
     ['Semana 7','Mostrar evidencias semana 7'],['Semana 8','Mostrar evidencias semana 8'],
+    ['Semana 9','Mostrar evidencias semana 9'],['Semana 10','Mostrar evidencias semana 10'],
+    ['Semana 11','Mostrar evidencias semana 11'],['Semana 12','Mostrar evidencias semana 12'],
     ['Manuales S5','Mostrar manuales de semana 5'],['Infografías S8','Mostrar infografías semana 8'],
     ['SQL: tablas','Ejemplo SQL CREATE TABLE'],['SQL: índices','Ejemplo SQL CREATE INDEX'],
     ['Filegroups','¿Qué es un filegroup?'],['Azure','¿Qué es Azure SQL?'],
