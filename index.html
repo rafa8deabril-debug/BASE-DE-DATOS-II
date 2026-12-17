@@ -11,17 +11,12 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="styles-unidades.css">
 <style>
-/* RAKION AI PRO: tarjetas y botones de navegación */
 .rakion-action{display:inline-flex;align-items:center;justify-content:center;margin:4px 3px 4px 0;padding:7px 10px;border:1px solid #00d8f6;border-radius:7px;background:rgba(0,216,246,.10);color:#d7faff;font:600 12px Rajdhani,Arial,sans-serif;cursor:pointer;white-space:normal;text-align:center;transition:.2s}
 .rakion-action:hover,.rakion-action:focus-visible{background:#00d8f6;color:#041122;outline:2px solid rgba(0,216,246,.35)}
 .rakion-result{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(0,216,246,.16);padding:9px 0;line-height:1.4}
-.rakion-result span{flex:1;min-width:0;overflow-wrap:anywhere}.rakion-result small{color:#8cb3c7}
-.rakion-file{flex-shrink:0;font-size:11px}
+.rakion-result span{flex:1;min-width:0;overflow-wrap:anywhere}.rakion-result small{color:#8cb3c7}.rakion-file{flex-shrink:0;font-size:11px}
 .rakion-code{background:#031329;color:#e6f8ff;border:1px solid #1261a0;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.5}
 .chat-messages{scroll-behavior:smooth}.chat-messages .bot-message{overflow-wrap:anywhere}
-@media(max-width:460px){.rakion-result{align-items:flex-start;flex-direction:column}.rakion-file{align-self:flex-start}}
-
-/* VISOR PRO: imagen nítida, zoom y descarga para todas las unidades */
 .infographic-modal-box{width:min(1450px,98vw)!important;height:min(97vh,1100px)!important}
 .infographic-modal-body{display:block!important;text-align:center;overflow:auto!important;scrollbar-color:#00d8f6 #06101b}
 .infographic-modal-body img{display:block;margin:auto;max-width:100%;max-height:none!important;width:auto;height:auto;object-fit:contain;transform-origin:top center}
@@ -32,31 +27,18 @@
 .infographic-toolbar .zoom-note{font:12px Arial,sans-serif;color:#9bb6ca}
 .pdf-download-row{display:flex;justify-content:flex-end;padding:8px 12px;background:#07162c;border-bottom:1px solid #155f86}
 .rakion-download{border-color:#62e6ac!important;color:#bbffe0!important}
-@media(max-width:600px){.infographic-modal{padding:4px!important}.infographic-modal-box{width:100%!important;height:98vh!important}.infographic-toolbar{gap:5px}.infographic-toolbar button,.infographic-toolbar a{padding:7px;font-size:11px}}
-
-/* CONSISTENCIA VISUAL: todas las unidades utilizan tarjetas del mismo ancho.
-   Antes auto-fit estiraba las semanas 09–12 a dos columnas. */
-#unidades .unit-weeks {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
-}
-#unidades .unit-weeks .week-card { min-width: 0; width: 100%; }
-#unidades .unit-weeks .week-content,
-#unidades .unit-weeks .wk-body,
-#unidades .unit-weeks .act-box { min-width: 0; }
-#unidades .unit-weeks .act-item { overflow-wrap: anywhere; }
-@media (max-width: 1050px) {
-  #unidades .unit-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  #unidades .unit-weeks { grid-template-columns: minmax(0, 1fr); }
-}
-</style></head>
+#unidades .unit-weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+#unidades .unit-weeks .week-card{min-width:0;width:100%}
+#unidades .unit-weeks .week-content,#unidades .unit-weeks .wk-body,#unidades .unit-weeks .act-box{min-width:0}
+#unidades .unit-weeks .act-item{overflow-wrap:anywhere}
+body[data-role="guest"] #crudAdminPanel,body[data-role="guest"] .pdf-modal-actions{display:none!important}
+@media(max-width:1050px){#unidades .unit-weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#unidades .unit-weeks{grid-template-columns:minmax(0,1fr)}.infographic-modal{padding:4px!important}.infographic-modal-box{width:100%!important;height:98vh!important}.infographic-toolbar{gap:5px}.infographic-toolbar button,.infographic-toolbar a{padding:7px;font-size:11px}}
+@media(max-width:460px){.rakion-result{align-items:flex-start;flex-direction:column}.rakion-file{align-self:flex-start}}
+</style>
+</head>
 
 <body data-role="guest">
-
 <div class="hud-grid"></div>
 
 <section id="login-screen" class="login-screen hidden">
@@ -68,14 +50,8 @@
         <div class="login-subtitle">DATA ARENA · UPLA</div>
         <div class="login-divider"></div>
         <form id="loginForm" class="admin-login-form">
-            <div class="input-group">
-                <label for="usuario"><i class="fa-solid fa-user"></i> USUARIO</label>
-                <input type="text" id="usuario" placeholder="Ingrese usuario" autocomplete="off" required>
-            </div>
-            <div class="input-group">
-                <label for="password"><i class="fa-solid fa-lock"></i> CONTRASEÑA</label>
-                <input type="password" id="password" placeholder="Ingrese contraseña" required>
-            </div>
+            <div class="input-group"><label for="usuario"><i class="fa-solid fa-user"></i> USUARIO</label><input id="usuario" type="text" placeholder="Ingrese usuario" autocomplete="off" required></div>
+            <div class="input-group"><label for="password"><i class="fa-solid fa-lock"></i> CONTRASEÑA</label><input id="password" type="password" placeholder="Ingrese contraseña" required></div>
             <button type="submit" class="login-btn"><i class="fa-solid fa-right-to-bracket"></i> INGRESAR</button>
             <button type="button" id="backToAccessBtn" class="back-access-btn"><i class="fa-solid fa-arrow-left"></i> Volver como invitado</button>
             <p id="loginError" class="login-error"></p>
@@ -85,188 +61,70 @@
 </section>
 
 <div id="portfolio" class="portfolio-content visible">
-
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="#inicio" class="brand">
-                <img src="logo.png" alt="UPLA">
-                <div class="brand-text">
-                    <strong>RAFAEL MAX</strong>
-                    <span>CAJAHUARINGA CAMASCA</span>
-                    <small>INGENIERÍA DE SISTEMAS Y COMPUTACIÓN · UPLA</small>
-                </div>
-            </a>
-            <nav class="nav-links">
-                <a href="#inicio">Presentación</a>
-                <a href="#informacion">Información</a>
-                <a href="#trabajos">Trabajos</a>
-                <a href="#evidencias">Registro</a>
-                <a href="#contacto">Contacto</a>
-                <button type="button" id="adminBtn" class="nav-admin"><i class="fa-solid fa-user-shield"></i> ADMINISTRADOR</button>
-            </nav>
-        </div>
-    </header>
-
+    <header class="navbar"><div class="nav-container">
+        <a href="#inicio" class="brand"><img src="logo.png" alt="UPLA"><div class="brand-text"><strong>RAFAEL MAX</strong><span>CAJAHUARINGA CAMASCA</span><small>INGENIERÍA DE SISTEMAS Y COMPUTACIÓN · UPLA</small></div></a>
+        <nav class="nav-links">
+            <a href="#inicio">Presentación</a><a href="#informacion">Información</a><a href="#trabajos">Trabajos</a><a href="#evidencias">Registro</a><a href="#contacto">Contacto</a>
+            <button type="button" id="adminBtn" class="nav-admin"><i class="fa-solid fa-user-shield"></i> ADMINISTRADOR</button>
+        </nav>
+    </div></header>
     <main id="inicio">
-
-        <section class="hero">
-            <div class="hero-container">
-                <div class="hero-content">
-                    <div class="eyebrow"><span></span>BASE DE DATOS II · DATA ARENA</div>
-                    <h1>PORTAFOLIO<br><span>ACADÉMICO</span></h1>
-                    <p class="hero-description">
-                        Espacio dedicado a documentar y presentar los trabajos desarrollados en la asignatura
-                        <strong>Base de Datos II</strong> a lo largo del semestre, organizados por unidades y semanas.
-                    </p>
-                    <div class="hero-info">
-                        <div><i class="fa-solid fa-user"></i> Rafael Max Cajahuaringa Camasca</div>
-                        <div><i class="fa-solid fa-id-card"></i> Código: T04119C</div>
-                        <div><i class="fa-solid fa-graduation-cap"></i> Ingeniería de Sistemas y Computación</div>
-                        <div><i class="fa-solid fa-building-columns"></i> Universidad Peruana Los Andes · UPLA</div>
-                    </div>
-                </div>
-                <div class="hero-profile">
-                    <div class="profile-frame">
-                        <div class="profile-corner top-left"></div>
-                        <div class="profile-corner top-right"></div>
-                        <div class="profile-corner bottom-left"></div>
-                        <div class="profile-corner bottom-right"></div>
-                        <img src="Rafael.jpeg" alt="Rafael Max Cajahuaringa Camasca">
-                    </div>
-                    <div class="profile-label">
-                        <span>CÓDIGO</span>
-                        <strong>T04119C</strong>
-                    </div>
+        <section class="hero"><div class="hero-container">
+            <div class="hero-content">
+                <div class="eyebrow"><span></span>BASE DE DATOS II · DATA ARENA</div>
+                <h1>PORTAFOLIO<br><span>ACADÉMICO</span></h1>
+                <p class="hero-description">Espacio dedicado a documentar y presentar los trabajos desarrollados en la asignatura <strong>Base de Datos II</strong> a lo largo del semestre, organizados por unidades y semanas.</p>
+                <div class="hero-info">
+                    <div><i class="fa-solid fa-user"></i> Rafael Max Cajahuaringa Camasca</div>
+                    <div><i class="fa-solid fa-id-card"></i> Código: T04119C</div>
+                    <div><i class="fa-solid fa-graduation-cap"></i> Ingeniería de Sistemas y Computación</div>
+                    <div><i class="fa-solid fa-building-columns"></i> Universidad Peruana Los Andes · UPLA</div>
                 </div>
             </div>
-        </section>
-
+            <div class="hero-profile"><div class="profile-frame"><div class="profile-corner top-left"></div><div class="profile-corner top-right"></div><div class="profile-corner bottom-left"></div><div class="profile-corner bottom-right"></div><img src="Rafael.jpeg" alt="Rafael Max Cajahuaringa Camasca"></div><div class="profile-label"><span>CÓDIGO</span><strong>T04119C</strong></div></div>
+        </div></section>
         <section id="informacion" class="section">
-            <div class="section-heading">
-                <div class="section-number">01</div>
-                <div><span>IDENTIFICACIÓN</span><h2>INFORMACIÓN ACADÉMICA</h2></div>
-            </div>
+            <div class="section-heading"><div class="section-number">01</div><div><span>IDENTIFICACIÓN</span><h2>INFORMACIÓN ACADÉMICA</h2></div></div>
             <div class="info-grid">
-                <article class="info-card">
-                    <div class="card-icon"><i class="fa-solid fa-building-columns"></i></div>
-                    <span>UNIVERSIDAD</span>
-                    <h3>Universidad Peruana Los Andes</h3>
-                    <p>Facultad de Ingeniería de Sistemas</p>
-                </article>
-                <article class="info-card">
-                    <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
-                    <span>CARRERA</span>
-                    <h3>Ingeniería de Sistemas y Computación</h3>
-                </article>
-                <article class="info-card">
-                    <div class="card-icon"><i class="fa-solid fa-database"></i></div>
-                    <span>ASIGNATURA</span>
-                    <h3>Base de Datos II</h3>
-                    <p>Código: 332151 · Presencial</p>
-                </article>
-                <article class="info-card">
-                    <div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-                    <span>DOCENTE</span>
-                    <h3>Mg. Raúl Enrique Fernández Bejarano</h3>
-                </article>
+                <article class="info-card"><div class="card-icon"><i class="fa-solid fa-building-columns"></i></div><span>UNIVERSIDAD</span><h3>Universidad Peruana Los Andes</h3><p>Facultad de Ingeniería de Sistemas</p></article>
+                <article class="info-card"><div class="card-icon"><i class="fa-solid fa-microchip"></i></div><span>CARRERA</span><h3>Ingeniería de Sistemas y Computación</h3></article>
+                <article class="info-card"><div class="card-icon"><i class="fa-solid fa-database"></i></div><span>ASIGNATURA</span><h3>Base de Datos II</h3><p>Código: 332151 · Presencial</p></article>
+                <article class="info-card"><div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div><span>DOCENTE</span><h3>Mg. Raúl Enrique Fernández Bejarano</h3></article>
             </div>
         </section>
-
         <section id="trabajos" class="section">
-            <div class="section-heading">
-                <div class="section-number">02</div>
-                <div><span>TRABAJOS</span><h2>TRABAJOS POR UNIDADES</h2></div>
-            </div>
+            <div class="section-heading"><div class="section-number">02</div><div><span>TRABAJOS</span><h2>TRABAJOS POR UNIDADES</h2></div></div>
             <div id="unidades"></div>
         </section>
-
         <section id="evidencias" class="crud-section">
-            <div class="section-heading">
-                <div class="section-number">03</div>
-                <div><span>REGISTRO ACADÉMICO</span><h2>GESTIÓN DE EVIDENCIAS</h2></div>
-            </div>
-
-            <div class="evidence-heading">
-                <div class="evidence-kicker"><span></span>BASE DE DATOS DE EVIDENCIAS</div>
-                <h3>Registro documental del portafolio</h3>
-                <p>Las evidencias agregadas por el administrador se guardan en este navegador y aparecen automáticamente en su semana y actividad dentro de Trabajos.</p>
-                <div id="crudContador" style="margin-top:15px;color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:1px;">Cargando evidencias...</div>
-            </div>
-
+            <div class="section-heading"><div class="section-number">03</div><div><span>REGISTRO ACADÉMICO</span><h2>GESTIÓN DE EVIDENCIAS</h2></div></div>
+            <div class="evidence-heading"><div class="evidence-kicker"><span></span>BASE DE DATOS DE EVIDENCIAS</div><h3>Registro documental del portafolio</h3><p>Las evidencias agregadas por el administrador se guardan en este navegador y aparecen automáticamente en su semana y actividad.</p><div id="crudContador" style="margin-top:15px;color:var(--cyan);font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:1px">Cargando evidencias...</div></div>
             <div class="crud-admin-panel" id="crudAdminPanel">
-                <div class="crud-admin-header">
-                    <div>
-                        <span class="crud-admin-kicker"><i class="fa-solid fa-user-shield"></i> MODO ADMINISTRADOR</span>
-                        <h3>Administrar evidencias</h3>
-                        <p>Agrega nuevas evidencias, actualiza sus datos o elimínalas cuando sea necesario.</p>
-                    </div>
-                    <span class="crud-admin-badge">CRUD ACTIVO</span>
-                </div>
+                <div class="crud-admin-header"><div><span class="crud-admin-kicker"><i class="fa-solid fa-user-shield"></i> MODO ADMINISTRADOR</span><h3>Administrar evidencias</h3><p>Agrega, actualiza o elimina evidencias.</p></div><span class="crud-admin-badge">CRUD ACTIVO</span></div>
                 <form id="crudForm" class="crud-form" novalidate>
                     <input type="hidden" id="crudId">
-                    <div class="crud-form-group">
-                        <label for="crudSemana">Semana</label>
-                        <select id="crudSemana" required>
-                            <option value="">Seleccionar semana</option>
-                            <option value="SEMANA 01">Semana 01</option>
-                            <option value="SEMANA 02">Semana 02</option>
-                            <option value="SEMANA 03">Semana 03</option>
-                            <option value="SEMANA 04">Semana 04</option>
-                            <option value="SEMANA 05">Semana 05</option>
-                            <option value="SEMANA 06">Semana 06</option>
-                            <option value="SEMANA 07">Semana 07</option>
-                            <option value="SEMANA 08">Semana 08</option>
-                        </select>
-                    </div>
-                    <div class="crud-form-group">
-                        <label for="crudActividad">Actividad</label>
-                        <select id="crudActividad" required>
-                            <option value="">Seleccionar actividad</option>
-                            <option value="01">Actividad 01</option><option value="02">Actividad 02</option>
-                            <option value="03">Actividad 03</option><option value="04">Actividad 04</option>
-                            <option value="05">Actividad 05</option><option value="06">Actividad 06</option>
-                            <option value="07">Actividad 07</option><option value="08">Actividad 08</option>
-                            <option value="09">Actividad 09</option>
-                        </select>
-                    </div>
-                    <div class="crud-form-group crud-form-wide">
-                        <label for="crudTitulo">Título de la evidencia</label>
-                        <input id="crudTitulo" type="text" maxlength="150" placeholder="Ej.: Arquitectura Centralizada" required>
-                    </div>
-                    <div class="crud-form-group crud-form-wide">
-                        <label for="crudDescripcion">Descripción</label>
-                        <textarea id="crudDescripcion" rows="3" maxlength="400" placeholder="Describe brevemente la actividad..." required></textarea>
-                    </div>
-                    <div class="crud-form-group">
-                        <label for="crudTipo">Tipo de evidencia</label>
-                        <select id="crudTipo" required>
-                            <option value="imagen">Infografía / Imagen</option>
-                            <option value="pdf">Documento PDF</option>
-                        </select>
-                    </div>
-                    <div class="crud-form-group">
-                        <label for="crudArchivo">Archivo</label>
-                        <input id="crudArchivo" type="file" accept="image/*,.pdf">
-                        <small id="crudArchivoActual">Selecciona una imagen o PDF.</small>
-                    </div>
-                    <div class="crud-form-actions">
-                        <button type="submit" class="crud-btn-primary" id="crudGuardarBtn"><i class="fa-solid fa-plus"></i> AGREGAR EVIDENCIA</button>
-                        <button type="button" class="crud-btn-secondary" id="crudCancelarBtn" hidden><i class="fa-solid fa-xmark"></i> CANCELAR EDICIÓN</button>
-                    </div>
+                    <div class="crud-form-group"><label for="crudSemana">Semana</label><select id="crudSemana" required>
+                        <option value="">Seleccionar semana</option>
+                        <option value="SEMANA 01">Semana 01</option><option value="SEMANA 02">Semana 02</option><option value="SEMANA 03">Semana 03</option><option value="SEMANA 04">Semana 04</option>
+                        <option value="SEMANA 05">Semana 05</option><option value="SEMANA 06">Semana 06</option><option value="SEMANA 07">Semana 07</option><option value="SEMANA 08">Semana 08</option>
+                        <option value="SEMANA 09">Semana 09</option><option value="SEMANA 10">Semana 10</option><option value="SEMANA 11">Semana 11</option><option value="SEMANA 12">Semana 12</option>
+                        <option value="SEMANA 13">Semana 13</option><option value="SEMANA 14">Semana 14</option><option value="SEMANA 15">Semana 15</option><option value="SEMANA 16">Semana 16</option>
+                    </select></div>
+                    <div class="crud-form-group"><label for="crudActividad">Actividad</label><select id="crudActividad" required>
+                        <option value="">Seleccionar actividad</option><option value="01">Actividad 01</option><option value="02">Actividad 02</option><option value="03">Actividad 03</option><option value="04">Actividad 04</option><option value="05">Actividad 05</option><option value="06">Actividad 06</option><option value="07">Actividad 07</option><option value="08">Actividad 08</option><option value="09">Actividad 09</option>
+                    </select></div>
+                    <div class="crud-form-group crud-form-wide"><label for="crudTitulo">Título de la evidencia</label><input id="crudTitulo" type="text" maxlength="150" placeholder="Ej.: Arquitectura Centralizada" required></div>
+                    <div class="crud-form-group crud-form-wide"><label for="crudDescripcion">Descripción</label><textarea id="crudDescripcion" rows="3" maxlength="400" placeholder="Describe brevemente la actividad..." required></textarea></div>
+                    <div class="crud-form-group"><label for="crudTipo">Tipo de evidencia</label><select id="crudTipo" required><option value="imagen">Infografía / Imagen</option><option value="pdf">Documento PDF</option></select></div>
+                    <div class="crud-form-group"><label for="crudArchivo">Archivo</label><input id="crudArchivo" type="file" accept="image/*,.pdf"><small id="crudArchivoActual">Selecciona una imagen o PDF.</small></div>
+                    <div class="crud-form-actions"><button type="submit" class="crud-btn-primary" id="crudGuardarBtn"><i class="fa-solid fa-plus"></i> AGREGAR EVIDENCIA</button><button type="button" class="crud-btn-secondary" id="crudCancelarBtn" hidden><i class="fa-solid fa-xmark"></i> CANCELAR EDICIÓN</button></div>
                     <p id="crudFormMessage" class="crud-form-message" aria-live="polite"></p>
                 </form>
             </div>
-
-            <div id="crudEvidencias" class="crud-evidencias-grid">
-                <div class="crud-loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando registros...</div>
-            </div>
+            <div id="crudEvidencias" class="crud-evidencias-grid"><div class="crud-loading"><i class="fa-solid fa-spinner fa-spin"></i> Cargando registros...</div></div>
         </section>
-
         <section id="contacto" class="section contact-section">
-            <div class="section-heading">
-                <div class="section-number">04</div>
-                <div><span>INFORMACIÓN</span><h2>CONTACTO</h2></div>
-            </div>
+            <div class="section-heading"><div class="section-number">04</div><div><span>INFORMACIÓN</span><h2>CONTACTO</h2></div></div>
             <div class="contact-card">
                 <div class="contact-item"><i class="fa-solid fa-user"></i><div><span>ESTUDIANTE</span><strong>Rafael Max Cajahuaringa Camasca</strong></div></div>
                 <div class="contact-item"><i class="fa-solid fa-id-card"></i><div><span>CÓDIGO</span><strong>T04119C</strong></div></div>
@@ -275,957 +133,531 @@
             </div>
         </section>
     </main>
-
-    <footer class="footer">
-        <div>
-            <strong>RAFAEL MAX CAJAHUARINGA CAMASCA</strong>
-            <span>BASE DE DATOS II · UPLA</span>
-        </div>
-        <p>© 2026 · Portafolio Académico</p>
-    </footer>
+    <footer class="footer"><div><strong>RAFAEL MAX CAJAHUARINGA CAMASCA</strong><span>BASE DE DATOS II · UPLA</span></div><p>© 2026 · Portafolio Académico</p></footer>
 </div>
 
-<div class="music-player">
-    <audio id="bgMusic" loop preload="none"><source src="musica.mp3" type="audio/mpeg"></audio>
-    <button id="musicToggle" class="music-toggle" aria-label="Reproducir música de fondo" title="Música de fondo">
-        <i class="fa-solid fa-play"></i>
-        <span class="music-note"><i class="fa-solid fa-music"></i></span>
-    </button>
-</div>
+<div class="music-player"><audio id="bgMusic" loop preload="none"><source src="musica.mp3" type="audio/mpeg"></audio><button id="musicToggle" class="music-toggle" aria-label="Reproducir música de fondo" title="Música de fondo"><i class="fa-solid fa-play"></i><span class="music-note"><i class="fa-solid fa-music"></i></span></button></div>
 
 <div class="chatbot-container">
     <button id="chatToggle" class="chat-toggle" aria-label="Abrir asistente"><i class="fa-solid fa-robot"></i></button>
     <div id="chatWindow" class="chat-window">
-        <div class="chat-header">
-            <div class="chat-header-info">
-                <div class="bot-icon"><i class="fa-solid fa-robot"></i></div>
-                <div>
-                    <h3>RAKION AI</h3>
-                    <span><i class="fa-solid fa-circle"></i> ASISTENTE ACADÉMICO</span>
-                </div>
-            </div>
-            <button id="chatClose" class="chat-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="chatMessages" class="chat-messages">
-            <div class="message bot-message">
-                <div class="message-label">RAKION AI</div>
-                Hola. Soy el asistente académico del portafolio de <strong>Rafael Max Cajahuaringa Camasca</strong>.
-                <br><br>
-                Puedo ayudarte con <strong>todas las unidades del portafolio</strong>, llevarte a las semanas 1–8, explicar arquitecturas, SGBD, proyectos SQL, Azure e indexación, y <strong>abrir o descargar infografías y documentos</strong>. Prueba: <strong>«Abre la infografía 8 de la semana 8»</strong>.
-            </div>
-        </div>
+        <div class="chat-header"><div class="chat-header-info"><div class="bot-icon"><i class="fa-solid fa-robot"></i></div><div><h3>RAKION AI</h3><span><i class="fa-solid fa-circle"></i> ASISTENTE ACADÉMICO</span></div></div><button id="chatClose" class="chat-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+        <div id="chatMessages" class="chat-messages"><div class="message bot-message"><div class="message-label">RAKION AI</div>Hola. Soy el asistente académico de <strong>Rafael Max Cajahuaringa Camasca</strong>.<br><br>Consulta las <strong>unidades I–IV, semanas 1–16</strong>, los documentos, infografías, SQL Server, Azure, seguridad, tuning y el proyecto SIGIPMET.<br><br>Prueba: <strong>«Abre el informe final de SIGIPMET»</strong>.</div></div>
         <div id="quickQuestions" class="quick-questions"></div>
-        <form id="chatForm" class="chat-input-area">
-            <input type="text" id="chatInput" placeholder="Pregunta por una semana, evidencia o tema..." autocomplete="off">
-            <button type="submit" aria-label="Enviar pregunta"><i class="fa-solid fa-paper-plane"></i></button>
-        </form>
+        <form id="chatForm" class="chat-input-area"><input type="text" id="chatInput" placeholder="Pregunta por una semana, evidencia o tema..." autocomplete="off"><button type="submit" aria-label="Enviar pregunta"><i class="fa-solid fa-paper-plane"></i></button></form>
     </div>
 </div>
 
-<div id="infographicModal" class="infographic-modal" aria-hidden="true">
-    <div class="infographic-modal-box">
-        <div class="infographic-modal-header">
-            <div>
-                <span id="infographicModalWeek">SEMANA 01 · EVIDENCIA</span>
-                <h3 id="infographicModalTitle">Infografía</h3>
-            </div>
-            <button id="infographicModalClose" class="pdf-modal-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="infographic-toolbar">
-            <button type="button" id="infographicFit"><i class="fa-solid fa-expand"></i> Ajustar</button>
-            <button type="button" id="infographicZoom"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar 150%</button>
-            <a id="infographicDownload" href="#" download><i class="fa-solid fa-download"></i> Descargar infografía</a>
-            <a id="infographicOriginal" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir original</a>
-            <span class="zoom-note">Puedes descargar la imagen en su resolución original.</span>
-        </div>
-        <div class="infographic-modal-body" id="infographicBody">
-            <img id="infographicViewer" src="" alt="Vista ampliada de la infografía">
-        </div>
-    </div>
-</div>
+<div id="infographicModal" class="infographic-modal" aria-hidden="true"><div class="infographic-modal-box">
+    <div class="infographic-modal-header"><div><span id="infographicModalWeek">SEMANA · EVIDENCIA</span><h3 id="infographicModalTitle">Infografía</h3></div><button id="infographicModalClose" class="pdf-modal-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="infographic-toolbar"><button type="button" id="infographicFit"><i class="fa-solid fa-expand"></i> Ajustar</button><button type="button" id="infographicZoom"><i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar 150%</button><a id="infographicDownload" href="#" download><i class="fa-solid fa-download"></i> Descargar infografía</a><a id="infographicOriginal" href="#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir original</a><span class="zoom-note">Descarga la imagen en su resolución original.</span></div>
+    <div class="infographic-modal-body" id="infographicBody"><img id="infographicViewer" alt="Vista ampliada de la infografía"></div>
+</div></div>
 
-<div id="pdfModal" class="pdf-modal">
-    <div class="pdf-modal-box">
-        <div class="pdf-modal-header">
-            <div>
-                <span id="pdfModalWeek">SEMANA</span>
-                <h3 id="pdfModalTitle">Título</h3>
-            </div>
-            <button id="pdfModalClose" class="pdf-modal-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="pdf-modal-body">
-            <div class="pdf-download-row"><a class="pdf-download-action" id="pdfDownload" href="#" download><i class="fa-solid fa-download"></i> Descargar PDF</a></div>
-            <div id="pdfViewerWrap" class="pdf-viewer-wrap">
-                <iframe id="pdfViewer" class="pdf-viewer" title="Vista previa del PDF"></iframe>
-            </div>
-            <div id="pdfEmptyState" class="pdf-empty-state">
-                <i class="fa-solid fa-file-pdf"></i>
-                <p>Aún no hay ningún PDF cargado para esta evidencia.</p>
-            </div>
-            <div class="pdf-modal-actions">
-                <label class="pdf-upload-btn" for="pdfFileInput"><i class="fa-solid fa-upload"></i> Subir PDF</label>
-                <input type="file" id="pdfFileInput" accept="application/pdf" hidden>
-                <div class="pdf-fixed-link">
-                    <input type="text" id="pdfFixedPath" placeholder="ej: pdfs/semana1.pdf">
-                    <button id="pdfFixedLoad" type="button">Abrir enlace</button>
-                </div>
-            </div>
-        </div>
+<div id="pdfModal" class="pdf-modal"><div class="pdf-modal-box">
+    <div class="pdf-modal-header"><div><span id="pdfModalWeek">SEMANA</span><h3 id="pdfModalTitle">Título</h3></div><button id="pdfModalClose" class="pdf-modal-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="pdf-modal-body">
+        <div class="pdf-download-row"><a class="pdf-download-action" id="pdfDownload" href="#" download><i class="fa-solid fa-download"></i> Descargar PDF</a></div>
+        <div id="pdfViewerWrap" class="pdf-viewer-wrap"><iframe id="pdfViewer" class="pdf-viewer" title="Vista previa del PDF"></iframe></div>
+        <div id="pdfEmptyState" class="pdf-empty-state"><i class="fa-solid fa-file-pdf"></i><p>Aún no hay ningún PDF cargado para esta evidencia.</p></div>
+        <div class="pdf-modal-actions"><label class="pdf-upload-btn" for="pdfFileInput"><i class="fa-solid fa-upload"></i> Subir PDF</label><input type="file" id="pdfFileInput" accept="application/pdf" hidden><div class="pdf-fixed-link"><input type="text" id="pdfFixedPath" placeholder="ej: pdfs/semana1.pdf"><button id="pdfFixedLoad" type="button">Abrir enlace</button></div></div>
     </div>
-</div>
+</div></div>
 
 <script src="crud.js"></script>
-
 <script>
+// UTILIDADES Y CATÁLOGO DE LAS 16 SEMANAS
 const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const esc = v => String(v ?? "").replace(/[&<>"']/g,c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const normalizar = v => String(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const I = (t,r) => [t,"img",r];
+const P = (t,r) => [t,"pdf",r];
+const S = (t,r) => [t,"sql",r];
+const A = (n,t,items) => ({numero:n,t,items});
+const semana = (n,titulo,acts=[],pdf) => ({n,titulo,acts,pdf});
+const img1 = "Semana 1/infografias/actividad-01/";
+const img2 = "Semana 1/infografias/actividad-02/";
+const s2 = "Semana 2/infografias/";
 
-const IMG1 = "Semana 1/infografias/actividad-01/";
-const IMG2 = "Semana 1/infografias/actividad-02/";
-const S2 = "Semana 2/infografias/";
-
+const filegroups = [
+    ["Arquitectura física del almacenamiento","Arquitectura_fisica_del_almacenamiento"],
+    ["Fundamentos teóricos de los filegroups","Fundamentos_teoricos_de_los_filegroups"],
+    ["Creación de grupos y bases de datos","Creacion_de_grupos_y_bases_de_datos"],
+    ["Asignación estratégica de tablas","Asignacion_estrategica_de_tablas"],
+    ["Páginas y extents","Paginas_y_extents"],
+    ["Filegroup por defecto y solo lectura","Filegroup_por_defecto_y_solo_lectura"],
+    ["Tamaño inicial y autogrowth","Tamano_inicial_y_autogrowth"],
+    ["Mover tablas e índices entre filegroups","Mover_tablas_e_indices_entre_filegroups"],
+    ["Particionamiento de tablas","Particionamiento_de_tablas"],
+    ["Monitoreo del espacio por archivo","Monitoreo_del_espacio_por_archivo"]
+];
+const indiceTemas = [
+    ["Esquemas lógicos e indexación","Esquemas_logicos_e_indexacion"],
+    ["Organización de esquemas lógicos","Organizacion_de_esquemas_logicos"],
+    ["Esquemas lógicos en SQL Server","Esquemas_logicos_en_SQL_Server"],
+    ["Fundamentos de la indexación","Fundamentos_de_la_indexacion"],
+    ["Índices Clustered y Nonclustered","Indices_Clustered_y_Nonclustered"],
+    ["Diseño de índices según patrones de consulta","Diseno_de_indices_segun_patrones_de_consulta"],
+    ["Índices con columnas incluidas","Indices_con_columnas_incluidas"],
+    ["Índices filtrados","Indices_filtrados"],
+    ["Fragmentación y mantenimiento de índices","Fragmentacion_y_mantenimiento_de_indices"],
+    ["Conclusiones","Conclusiones"]
+];
+function infografias(n,temas,sufijo="") {
+    return temas.map(([t,f],i)=>I("Infografía "+pad(i+1)+" · "+t,"Semana "+n+"/Infografia_"+pad(i+1)+"_"+f+sufijo+".png"));
+}
+function actPDF(n,titulos,archivos) {
+    return titulos.map((t,i)=>A(i+1,"Actividad "+(i+1)+" · "+t,[
+        P("Actividad "+(i+1)+" · "+t,"Semana "+n+"/Actividad "+(i+1)+" - "+archivos[i]+".pdf")
+    ]));
+}
 const UNIDADES = [
     {
-        n: "I", activa: false, estado: "COMPLETADA",
-        titulo: "Arquitecturas de Bases de Datos y Configuración del Entorno Corporativo",
-        desc: "Identifica las arquitecturas de base de datos mediante su capacidad de implementación en gestores DBMS vigentes para determinar cómo almacenar, organizar e integrar los datos.",
-        material: { t: "Introducción a la administración de base de datos", pdf: "Material/Capitulo1_Introduccion_BD.pdf" },
-        semanas: [
-            {
-                n: 1, titulo: "Formulación del Proyecto y Selección de la Arquitectura", pdf: "Semana 1/APLICACIONES 3.pdf",
-                acts: [
-                    { t: "Actividad 1 · Arquitecturas", items: [
-                        ["Arquitectura Centralizada", "img", IMG1 + "arquitectura-centralizada.png"],
-                        ["Arquitectura Cliente-Servidor", "img", IMG1 + "arquitectura-cliente-servidor.png"],
-                        ["Arquitectura Distribuida", "img", IMG1 + "arquitectura-distribuida.png"],
-                        ["Arquitectura en la Nube y Multitenencia", "img", IMG1 + "arquitectura-nube-multitenencia.png"]
-                    ]},
-                    { t: "Actividad 2 · Características y evolución de los SGBD", items: [
-                        ["Características de la Base de Datos", "img", IMG2 + "caracteristicas-base-datos.png"],
-                        ["Características de los SGBD", "img", IMG2 + "caracteristicas-sgbd.png"],
-                        ["Desarrollo de la Tecnología de Base de Datos y Estructura de Mercado", "img", IMG2 + "tecnologia-base-datos-mercado.png"],
-                        ["Arquitecturas de los Sistemas de Administración de Bases de Datos", "img", IMG2 + "arquitecturas-sistemas-administracion.png"],
-                        ["Impactos Organizacionales de la Tecnología de Base de Datos", "img", IMG2 + "impactos-organizacionales.png"]
-                    ]}
-                ]
-            },
-            {
-                n: 2, titulo: "Despliegue y Configuración de Motores de Datos",
-                acts: [
-                    { t: "Actividad 1 · Manual de instalación de MS-SQL Server", items: [["Manual de instalación de MS-SQL Server", "pdf", "Semana 2/APLICACIONES 4.pdf"]] },
-                    { t: "Actividad 2 · Reglamento de Grados y Títulos", items: Array.from({ length: 8 }, (_, k) => [
-                        "Capítulo " + (k + 1), "img",
-                        S2 + "actividad-02/infografia-" + String(k + 1).padStart(2, "0") + ".png",
-                        "Capítulo " + (k + 1) + " · Reglamento de Grados y Títulos"
-                    ])},
-                    { t: "Actividad 3 · Sistemas de Gestión de Bases de Datos", items: [
-                        ["MS-SQL Server", "img", S2 + "actividad-03/ms-sql-server.png"],
-                        ["MySQL", "img", S2 + "actividad-03/mysql.png"],
-                        ["Oracle", "img", S2 + "actividad-03/oracle.png"],
-                        ["PostgreSQL", "img", S2 + "actividad-03/postgresql.png"],
-                        ["MongoDB", "img", S2 + "actividad-03/mongodb.png"]
-                    ]}
-                ]
-            },
-            {
-                n: 3, titulo: "Modelamiento Físico y Mecanismos de Integración", pdf: "Semana 3/APLICACIONES 5.pdf",
-                acts: [
-                    { t: "Actividad 1 · Cadena Editorial", items: [["CadenaEditorial.sql", "sql", "Semana 3/CadenaEditorial.sql"]] },
-                    { t: "Actividad 2 · Empresa de Material Informático", items: [["EmpresaMaterialInformatico.sql", "sql", "Semana 3/EmpresaMaterialInformatico.sql"]] },
-                    { t: "Actividad 3 · Grados y Títulos", items: [["GradosTitulos_corregido.sql", "sql", "Semana 3/GradosTitulos_corregido (1).sql"]] },
-                    { t: "Actividad 4 · Infografías de Base de Datos", items: [
-                        ["Introducción a los SGBD", "img", "Semana 3/01_Introduccion_SGBD.png"],
-                        ["Tipos de SGBD", "img", "Semana 3/02_Tipos_SGBD.png"],
-                        ["Funciones de los SGBD", "img", "Semana 3/03_Funciones_SGBD.png"],
-                        ["Ventajas de los SGBD", "img", "Semana 3/04_Ventajas_SGBD.png"],
-                        ["Arquitectura de Base de Datos", "img", "Semana 3/05_Arquitectura_BD.png"],
-                        ["Sistemas de Gestión de Base de Datos", "img", "Semana 3/06_Sistemas_Gestion_BD.png"],
-                        ["Referencias", "img", "Semana 3/07_Referencias.png"]
-                    ]}
-                ]
-            },
-            {
-                n: 4, titulo: "Sustentación y Validación de la Infraestructura de Datos",
-                acts: [
-                    { t: "Actividad 1 · Cuestionario Resuelto", items: [["Cadena_Editorial_Cuestionario_Resuelto.pdf", "pdf", "Semana 4/Cadena_Editorial_Cuestionario_Resuelto.pdf"]] },
-                    { t: "Actividad 2 · Script Cadena Editorial", items: [["cadenaEditorialSemana4.sql", "sql", "Semana 4/cadenaEditorialSemana4.sql"]] },
-                    { t: "Actividad 3 · Infografías Cuestionario", items: [
-                        ["Preguntas 1 y 2", "img", "Semana 4/Infografia_01_Preguntas_1_y_2.png"],
-                        ["Preguntas 3 y 4", "img", "Semana 4/Infografia_02_Preguntas_3_y_4.png"],
-                        ["Preguntas 5 y 6", "img", "Semana 4/Infografia_03_Preguntas_5_y_6.png"],
-                        ["Preguntas 7 y 8", "img", "Semana 4/Infografia_04_Preguntas_7_y_8.png"],
-                        ["Preguntas 9 y 10", "img", "Semana 4/Infografia_05_Preguntas_9_y_10.png"],
-                        ["Preguntas 11 y 12", "img", "Semana 4/Infografia_06_Preguntas_11_y_12.png"],
-                        ["Preguntas 13 y 14", "img", "Semana 4/Infografia_07_Preguntas_13_y_14.png"],
-                        ["Preguntas 15 y 16", "img", "Semana 4/Infografia_08_Preguntas_15_y_16.png"],
-                        ["Preguntas 17 y 18", "img", "Semana 4/Infografia_09_Preguntas_17_y_18.png"],
-                        ["Preguntas 19 y 20", "img", "Semana 4/Infografia_10_Preguntas_19_y_20.png"],
-                        ["Preguntas 21 y 22", "img", "Semana 4/Infografia_11_Preguntas_21_y_22.png"],
-                        ["Preguntas 23 y 24", "img", "Semana 4/Infografia_12_Preguntas_23_y_24.png"],
-                        ["Preguntas 25 y 26", "img", "Semana 4/Infografia_13_Preguntas_25_y_26.png"],
-                        ["Preguntas 27 y 28", "img", "Semana 4/Infografia_14_Preguntas_27_y_28.png"],
-                        ["Preguntas 29 y 30", "img", "Semana 4/Infografia_15_Preguntas_29_y_30.png"],
-                        ["Preguntas 31 y 32", "img", "Semana 4/Infografia_16_Preguntas_31_y_32.png"],
-                        ["Preguntas 33 y 34", "img", "Semana 4/Infografia_17_Preguntas_33_y_34.png"],
-                        ["Preguntas 35 y 36", "img", "Semana 4/Infografia_18_Preguntas_35_y_36.png"],
-                        ["Preguntas 37 y 38", "img", "Semana 4/Infografia_19_Preguntas_37_y_38.png"],
-                        ["Preguntas 39 y 40", "img", "Semana 4/Infografia_20_Preguntas_39_y_40.png"]
-                    ]}
-                ]
-            }
+        n:"I",activa:false,estado:"COMPLETADA",
+        titulo:"Arquitecturas de Bases de Datos y Configuración del Entorno Corporativo",
+        desc:"Identifica las arquitecturas de base de datos mediante su capacidad de implementación en gestores DBMS vigentes para determinar cómo almacenar, organizar e integrar los datos.",
+        material:{t:"Introducción a la administración de base de datos",pdf:"Material/Capitulo1_Introduccion_BD.pdf"},
+        semanas:[
+            semana(1,"Formulación del Proyecto y Selección de la Arquitectura",[
+                A(1,"Actividad 1 · Arquitecturas",[
+                    I("Arquitectura Centralizada",img1+"arquitectura-centralizada.png"),
+                    I("Arquitectura Cliente-Servidor",img1+"arquitectura-cliente-servidor.png"),
+                    I("Arquitectura Distribuida",img1+"arquitectura-distribuida.png"),
+                    I("Arquitectura en la Nube y Multitenencia",img1+"arquitectura-nube-multitenencia.png")
+                ]),
+                A(2,"Actividad 2 · Características y evolución de los SGBD",[
+                    I("Características de la Base de Datos",img2+"caracteristicas-base-datos.png"),
+                    I("Características de los SGBD",img2+"caracteristicas-sgbd.png"),
+                    I("Desarrollo de la Tecnología de Base de Datos y Estructura de Mercado",img2+"tecnologia-base-datos-mercado.png"),
+                    I("Arquitecturas de los Sistemas de Administración de Bases de Datos",img2+"arquitecturas-sistemas-administracion.png"),
+                    I("Impactos Organizacionales de la Tecnología de Base de Datos",img2+"impactos-organizacionales.png")
+                ])
+            ],"Semana 1/APLICACIONES 3.pdf"),
+            semana(2,"Despliegue y Configuración de Motores de Datos",[
+                A(1,"Actividad 1 · Manual de instalación de MS-SQL Server",[P("Manual de instalación de MS-SQL Server","Semana 2/APLICACIONES 4.pdf")]),
+                A(2,"Actividad 2 · Reglamento de Grados y Títulos",Array.from({length:8},(_,i)=>I("Capítulo "+(i+1),s2+"actividad-02/infografia-"+pad(i+1)+".png"))),
+                A(3,"Actividad 3 · Sistemas de Gestión de Bases de Datos",[
+                    I("MS-SQL Server",s2+"actividad-03/ms-sql-server.png"),I("MySQL",s2+"actividad-03/mysql.png"),I("Oracle",s2+"actividad-03/oracle.png"),I("PostgreSQL",s2+"actividad-03/postgresql.png"),I("MongoDB",s2+"actividad-03/mongodb.png")
+                ])
+            ]),
+            semana(3,"Modelamiento Físico y Mecanismos de Integración",[
+                A(1,"Actividad 1 · Cadena Editorial",[S("CadenaEditorial.sql","Semana 3/CadenaEditorial.sql")]),
+                A(2,"Actividad 2 · Empresa de Material Informático",[S("EmpresaMaterialInformatico.sql","Semana 3/EmpresaMaterialInformatico.sql")]),
+                A(3,"Actividad 3 · Grados y Títulos",[S("GradosTitulos_corregido.sql","Semana 3/GradosTitulos_corregido (1).sql")]),
+                A(4,"Actividad 4 · Infografías de Base de Datos",[
+                    I("Introducción a los SGBD","Semana 3/01_Introduccion_SGBD.png"),I("Tipos de SGBD","Semana 3/02_Tipos_SGBD.png"),I("Funciones de los SGBD","Semana 3/03_Funciones_SGBD.png"),I("Ventajas de los SGBD","Semana 3/04_Ventajas_SGBD.png"),I("Arquitectura de Base de Datos","Semana 3/05_Arquitectura_BD.png"),I("Sistemas de Gestión de Base de Datos","Semana 3/06_Sistemas_Gestion_BD.png"),I("Referencias","Semana 3/07_Referencias.png")
+                ])
+            ],"Semana 3/APLICACIONES 5.pdf"),
+            semana(4,"Sustentación y Validación de la Infraestructura de Datos",[
+                A(1,"Actividad 1 · Cuestionario Resuelto",[P("Cadena_Editorial_Cuestionario_Resuelto.pdf","Semana 4/Cadena_Editorial_Cuestionario_Resuelto.pdf")]),
+                A(2,"Actividad 2 · Script Cadena Editorial",[S("cadenaEditorialSemana4.sql","Semana 4/cadenaEditorialSemana4.sql")]),
+                A(3,"Actividad 3 · Infografías Cuestionario",Array.from({length:20},(_,i)=>I("Preguntas "+(i*2+1)+" y "+(i*2+2),"Semana 4/Infografia_"+pad(i+1)+"_Preguntas_"+(i*2+1)+"_y_"+(i*2+2)+".png")))
+            ])
         ]
     },
     {
-        n: "II", activa: true, estado: "EN CURSO",
-        titulo: "Administración de Instancias, Estructuras de Almacenamiento y Gestión de Datos Masivos",
-        desc: "Creación de recursos en Azure, almacenamiento, filegroups, esquemas e indexación.",
-        semanas: [
-            { n: 5, titulo: "Microsoft Azure: cuenta, servidor, tablas y conexión", acts: [
-                    { t: "Actividad 1 · Cuenta Microsoft Azure", items: [
-                        ["Infografía 01 · Creación de cuenta Microsoft Azure", "img", "Semana 5/Infografia_Creacion_de_cuenta_de_Microsoft_Azure_Semana05.png"],
-                        ["Manual 1 · Creación de cuenta Azure", "pdf", "Semana 5/Manual_1_Creacion_cuenta_Azure_t04119c (1).pdf"]
-                    ] },
-                    { t: "Actividad 2 · Servidor y base de datos en Azure", items: [
-                        ["Infografía 02 · Servidor y base de datos en Azure", "img", "Semana 5/Servidor y base de datos en Azure.png"],
-                        ["Manual 2 · Servidor y BD Grados y Títulos", "pdf", "Semana 5/Manual_2_Servidor_y_BD_Grados_y_Titulos_t04119c (1).pdf"]
-                    ] },
-                    { t: "Actividad 3 · Creación de tablas", items: [
-                        ["Infografía 03 · Creación de tablas", "img", "Semana 5/Creacion_de_tablas.png"],
-                        ["Manual 3 · Creación de tablas", "pdf", "Semana 5/Manual_3_Creacion_de_tablas_t04119c (1).pdf"]
-                    ] },
-                    { t: "Actividad 4 · Conexión de Azure con SSMS", items: [
-                        ["Infografía 04 · Conexión de Azure con SQL Server Management Studio", "img", "Semana 5/Conexion_de_Azure_con_SQL_Server_Management_Studio.png"],
-                        ["Manual 4 · Conexión Azure SSMS", "pdf", "Semana 5/Manual_4_Conexion_Azure_SSMS_t04119c (1).pdf"]
-                    ] },
-            ] },
-            { n: 6, titulo: "Arquitectura física y filegroups", acts: [
-                    { t: "Actividad 4 · 10 infografías de almacenamiento y filegroups", items: [
-                        ["Infografía 01 · Arquitectura física del almacenamiento", "img", "Semana 6/Infografia_01_Arquitectura_fisica_del_almacenamiento_Sem06_Act04.png"],
-                        ["Infografía 02 · Fundamentos teóricos de los filegroups", "img", "Semana 6/Infografia_02_Fundamentos_teoricos_de_los_filegroups_Sem06_Act04.png"],
-                        ["Infografía 03 · Creación de grupos y bases de datos", "img", "Semana 6/Infografia_03_Creacion_de_grupos_y_bases_de_datos_Sem06_Act04.png"],
-                        ["Infografía 04 · Asignación estratégica de tablas", "img", "Semana 6/Infografia_04_Asignacion_estrategica_de_tablas_Sem06_Act04.png"],
-                        ["Infografía 05 · Páginas y extents", "img", "Semana 6/Infografia_05_Paginas_y_extents_Sem06_Act04.png"],
-                        ["Infografía 06 · Filegroup por defecto y solo lectura", "img", "Semana 6/Infografia_06_Filegroup_por_defecto_y_solo_lectura_Sem06_Act04.png"],
-                        ["Infografía 07 · Tamaño inicial y autogrowth", "img", "Semana 6/Infografia_07_Tamano_inicial_y_autogrowth_Sem06_Act04.png"],
-                        ["Infografía 08 · Mover tablas e índices entre filegroups", "img", "Semana 6/Infografia_08_Mover_tablas_e_indices_entre_filegroups_Sem06_Act04.png"],
-                        ["Infografía 09 · Particionamiento de tablas", "img", "Semana 6/Infografia_09_Particionamiento_de_tablas_Sem06_Act04.png"],
-                        ["Infografía 10 · Monitoreo del espacio por archivo", "img", "Semana 6/Infografia_10_Monitoreo_del_espacio_por_archivo_Sem06_Act04.png"]
-                    ] },
-                    { t: "Material de la semana 6", items: [
-                        ["Semana 6 · Documento PDF", "pdf", "Semana 6/SEMANA 6.pdf"]
-                    ] },
-            ] },
-            { n: 7, titulo: "Arquitectura de almacenamiento y filegroups", acts: [
-                    { t: "Infografías de la semana 7", items: [
-                        ["Infografía 01 · Arquitectura física del almacenamiento", "img", "Semana 7/Infografia_01_Arquitectura_fisica_del_almacenamiento.png"],
-                        ["Infografía 02 · Fundamentos teóricos de los filegroups", "img", "Semana 7/Infografia_02_Fundamentos_teoricos_de_los_filegroups.png"],
-                        ["Infografía 03 · Creación de grupos y bases de datos", "img", "Semana 7/Infografia_03_Creacion_de_grupos_y_bases_de_datos.png"],
-                        ["Infografía 04 · Asignación estratégica de tablas", "img", "Semana 7/Infografia_04_Asignacion_estrategica_de_tablas.png"],
-                        ["Infografía 05 · Páginas y extents", "img", "Semana 7/Infografia_05_Paginas_y_extents.png"],
-                        ["Infografía 06 · Filegroup por defecto y solo lectura", "img", "Semana 7/Infografia_06_Filegroup_por_defecto_y_solo_lectura.png"],
-                        ["Infografía 07 · Tamaño inicial y autogrowth", "img", "Semana 7/Infografia_07_Tamano_inicial_y_autogrowth.png"],
-                        ["Infografía 08 · Mover tablas e índices entre filegroups", "img", "Semana 7/Infografia_08_Mover_tablas_e_indices_entre_filegroups.png"],
-                        ["Infografía 09 · Particionamiento de tablas", "img", "Semana 7/Infografia_09_Particionamiento_de_tablas.png"],
-                        ["Infografía 10 · Monitoreo del espacio por archivo", "img", "Semana 7/Infografia_10_Monitoreo_del_espacio_por_archivo.png"]
-                    ] },
-                    { t: "Material de la semana 7", items: [
-                        ["Semana 7 · Documento PDF", "pdf", "Semana 7/Semana 7.pdf"]
-                    ] },
-            ] },
-            { n: 8, titulo: "Esquemas lógicos e indexación", acts: [
-                    { t: "Actividad 2 · 10 infografías de esquemas e índices", items: [
-                        ["Infografía 01 · Esquemas lógicos e indexación", "img", "Semana 8/Infografia_01_Esquemas_logicos_e_indexacion.png"],
-                        ["Infografía 02 · Organización de esquemas lógicos", "img", "Semana 8/Infografia_02_Organizacion_de_esquemas_logicos.png"],
-                        ["Infografía 03 · Esquemas lógicos en SQL Server", "img", "Semana 8/Infografia_03_Esquemas_logicos_en_SQL_Server.png"],
-                        ["Infografía 04 · Fundamentos de la indexación", "img", "Semana 8/Infografia_04_Fundamentos_de_la_indexacion.png"],
-                        ["Infografía 05 · Índices Clustered y Nonclustered", "img", "Semana 8/Infografia_05_Indices_Clustered_y_Nonclustered.png"],
-                        ["Infografía 06 · Diseño de índices según patrones de consulta", "img", "Semana 8/Infografia_06_Diseno_de_indices_segun_patrones_de_consulta.png"],
-                        ["Infografía 07 · Índices con columnas incluidas", "img", "Semana 8/Infografia_07_Indices_con_columnas_incluidas.png"],
-                        ["Infografía 08 · Índices filtrados", "img", "Semana 8/Infografia_08_Indices_filtrados.png"],
-                        ["Infografía 09 · Fragmentación y mantenimiento de índices", "img", "Semana 8/Infografia_09_Fragmentacion_y_mantenimiento_de_indices.png"],
-                        ["Infografía 10 · Conclusiones", "img", "Semana 8/Infografia_10_Conclusiones.png"]
-                    ] },
-                    { t: "Material de la semana 8", items: [
-                        ["Semana 8 · Documento PDF", "pdf", "Semana 8/SEMANA 8.pdf"]
-                    ] },
-            ] }
+        n:"II",activa:true,estado:"EN CURSO",
+        titulo:"Administración de Instancias, Estructuras de Almacenamiento y Gestión de Datos Masivos",
+        desc:"Creación de recursos en Azure, almacenamiento, filegroups, esquemas e indexación.",
+        semanas:[
+            semana(5,"Microsoft Azure: cuenta, servidor, tablas y conexión",[
+                A(1,"Actividad 1 · Cuenta Microsoft Azure",[I("Infografía 01 · Creación de cuenta Microsoft Azure","Semana 5/Infografia_Creacion_de_cuenta_de_Microsoft_Azure_Semana05.png"),P("Manual 1 · Creación de cuenta Azure","Semana 5/Manual_1_Creacion_cuenta_Azure_t04119c (1).pdf")]),
+                A(2,"Actividad 2 · Servidor y base de datos en Azure",[I("Infografía 02 · Servidor y base de datos en Azure","Semana 5/Servidor y base de datos en Azure.png"),P("Manual 2 · Servidor y BD Grados y Títulos","Semana 5/Manual_2_Servidor_y_BD_Grados_y_Titulos_t04119c (1).pdf")]),
+                A(3,"Actividad 3 · Creación de tablas",[I("Infografía 03 · Creación de tablas","Semana 5/Creacion_de_tablas.png"),P("Manual 3 · Creación de tablas","Semana 5/Manual_3_Creacion_de_tablas_t04119c (1).pdf")]),
+                A(4,"Actividad 4 · Conexión de Azure con SSMS",[I("Infografía 04 · Conexión de Azure con SQL Server Management Studio","Semana 5/Conexion_de_Azure_con_SQL_Server_Management_Studio.png"),P("Manual 4 · Conexión Azure SSMS","Semana 5/Manual_4_Conexion_Azure_SSMS_t04119c (1).pdf")])
+            ]),
+            semana(6,"Arquitectura física y filegroups",[
+                A(4,"Actividad 4 · 10 infografías de almacenamiento y filegroups",infografias(6,filegroups,"_Sem06_Act04")),
+                A(null,"Material de la semana 6",[P("Semana 6 · Documento PDF","Semana 6/SEMANA 6.pdf")])
+            ]),
+            semana(7,"Arquitectura de almacenamiento y filegroups",[
+                A(1,"Infografías de la semana 7",infografias(7,filegroups)),
+                A(null,"Material de la semana 7",[P("Semana 7 · Documento PDF","Semana 7/Semana 7.pdf")])
+            ]),
+            semana(8,"Esquemas lógicos e indexación",[
+                A(2,"Actividad 2 · 10 infografías de esquemas e índices",infografias(8,indiceTemas)),
+                A(null,"Material de la semana 8",[P("Semana 8 · Documento PDF","Semana 8/SEMANA 8.pdf")])
+            ])
         ]
     },
     {
-        n: "III", activa: true, estado: "EN CURSO",
-        titulo: "Seguridad Corporativa, Conectividad de Red y Alta Disponibilidad de Datos",
-        desc: "Configuración de red y acceso remoto, autenticación, administración de archivos, seguridad, roles, respaldos y monitoreo.",
-        semanas: [
-            { n: 9, titulo: 'Configuración de red, autenticación y conectividad', acts: [
-                    { t: "Actividad 1 · Configuración de red y conectividad remota", items: [
-                        ["Actividad 1 · Configuración de red y conectividad remota", "pdf", "Semana 9/Actividad 1 - CONFIGURACIÓN DE RED Y CONECTIVIDAD REMOTA.pdf"]
-                    ] },
-                    { t: "Actividad 2 · Políticas de autenticación y seguridad", items: [
-                        ["Actividad 2 · Políticas de autenticación y seguridad", "pdf", "Semana 9/Actividad 2 - POLÍTICAS DE AUTENTICACIÓN Y SEGURIDAD.pdf"]
-                    ] },
-                    { t: "Actividad 3 · Validación y pruebas de conectividad", items: [
-                        ["Actividad 3 · Validación y pruebas de conectividad", "pdf", "Semana 9/Actividad 3 - VALIDACIÓN Y PRUEBAS DE CONECTIVIDAD.pdf"]
-                    ] }
-                ] },
-            { n: 10, titulo: 'Administración, seguridad, respaldos y monitoreo', acts: [
-                    { t: "Actividad 1 · Gestión de archivos y modelos de recuperación", items: [
-                        ["Actividad 1 · Gestión de archivos y modelos de recuperación", "pdf", "Semana 10/Actividad 1 - GESTIÓN DE ARCHIVOS Y MODELOS DE RECUPERACIÓN.pdf"]
-                    ] },
-                    { t: "Actividad 2 · Seguridad, roles y asignación de permisos", items: [
-                        ["Actividad 2 · Seguridad, roles y asignación de permisos", "pdf", "Semana 10/Actividad 2 - SEGURIDAD, ROLES Y ASIGNACIÓN DE PERMISOS.pdf"]
-                    ] },
-                    { t: "Actividad 3 · Automatización de respaldos con SQL Server Agent", items: [
-                        ["Actividad 3 · Automatización de respaldos con SQL Server Agent", "pdf", "Semana 10/Actividad 3 - AUTOMATIZACIÓN DE RESPALDOS CON SQL SERVER AGENT.pdf"]
-                    ] },
-                    { t: "Actividad 4 · Monitoreo básico del servidor", items: [
-                        ["Actividad 4 · Monitoreo básico del servidor", "pdf", "Semana 10/Actividad 4 - MONITOREO BÁSICO DEL SERVIDOR.pdf"]
-                    ] }
-                ] },
-            { n: 11, titulo: 'Autenticación, usuarios, roles y control de acceso', acts: [
-                    { t: "Actividad 1 · Identificar el método de autenticación", items: [
-                        ["Actividad 1 · Identificar el método de autenticación", "pdf", "Semana 11/Actividad 1 - IDENTIFICAR EL MÉTODO DE AUTENTICACIÓN.pdf"]
-                    ] },
-                    { t: "Actividad 2 · Creación de login y usuarios de base de datos", items: [
-                        ["Actividad 2 · Creación de login y usuarios de base de datos", "pdf", "Semana 11/Actividad 2 - CREACIÓN DE LOGIN Y USUARIOS DE BASE DE DATOS.pdf"]
-                    ] },
-                    { t: "Actividad 3 · Creación y administración de roles fijos y personalizados", items: [
-                        ["Actividad 3 · Creación y administración de roles fijos y personalizados", "pdf", "Semana 11/Actividad 3 - CREACIÓN Y ADMINISTRACIÓN DE ROLES FIJOS Y PERSONALIZADOS.pdf"]
-                    ] },
-                    { t: "Actividad 4 · Control de acceso mediante GRANT, DENY y REVOKE", items: [
-                        ["Actividad 4 · Control de acceso mediante GRANT, DENY y REVOKE", "pdf", "Semana 11/Actividad 4 - CONTROL DE ACCESO MEDIANTE GRANT, DENY Y REVOKE.pdf"]
-                    ] }
-                ] },
-            { n: 12, titulo: 'Respaldo, copias de seguridad y restauración', acts: [
-                    { t: "Actividad 1 · Fundamentos del respaldo y recuperación", items: [
-                        ["Actividad 1 · Fundamentos del respaldo y recuperación", "pdf", "Semana 12/Actividad 1 - FUNDAMENTOS DEL RESPALDO Y RECUPERACIÓN.pdf"]
-                    ] },
-                    { t: "Actividad 2 · Creación de copias de seguridad", items: [
-                        ["Actividad 2 · Creación de copias de seguridad", "pdf", "Semana 12/Actividad 2 - CREACIÓN DE COPIAS DE SEGURIDAD.pdf"]
-                    ] },
-                    { t: "Actividad 3 · Restauración de bases de datos", items: [
-                        ["Actividad 3 · Restauración de bases de datos", "pdf", "Semana 12/Actividad 3 - RESTAURACIÓN DE BASES DE DATOS.pdf"]
-                    ] }
-                ] }
+        n:"III",activa:true,estado:"EN CURSO",
+        titulo:"Seguridad Corporativa, Conectividad de Red y Alta Disponibilidad de Datos",
+        desc:"Configuración de red, autenticación, administración, seguridad, roles, respaldos y monitoreo.",
+        semanas:[
+            semana(9,"Configuración de red, autenticación y conectividad",actPDF(9,
+                ["Configuración de red y conectividad remota","Políticas de autenticación y seguridad","Validación y pruebas de conectividad"],
+                ["CONFIGURACIÓN DE RED Y CONECTIVIDAD REMOTA","POLÍTICAS DE AUTENTICACIÓN Y SEGURIDAD","VALIDACIÓN Y PRUEBAS DE CONECTIVIDAD"])),
+            semana(10,"Administración, seguridad, respaldos y monitoreo",actPDF(10,
+                ["Gestión de archivos y modelos de recuperación","Seguridad, roles y asignación de permisos","Automatización de respaldos con SQL Server Agent","Monitoreo básico del servidor"],
+                ["GESTIÓN DE ARCHIVOS Y MODELOS DE RECUPERACIÓN","SEGURIDAD, ROLES Y ASIGNACIÓN DE PERMISOS","AUTOMATIZACIÓN DE RESPALDOS CON SQL SERVER AGENT","MONITOREO BÁSICO DEL SERVIDOR"])),
+            semana(11,"Autenticación, usuarios, roles y control de acceso",actPDF(11,
+                ["Identificar el método de autenticación","Creación de login y usuarios de base de datos","Creación y administración de roles fijos y personalizados","Control de acceso mediante GRANT, DENY y REVOKE"],
+                ["IDENTIFICAR EL MÉTODO DE AUTENTICACIÓN","CREACIÓN DE LOGIN Y USUARIOS DE BASE DE DATOS","CREACIÓN Y ADMINISTRACIÓN DE ROLES FIJOS Y PERSONALIZADOS","CONTROL DE ACCESO MEDIANTE GRANT, DENY Y REVOKE"])),
+            semana(12,"Respaldo, copias de seguridad y restauración",actPDF(12,
+                ["Fundamentos del respaldo y recuperación","Creación de copias de seguridad","Restauración de bases de datos"],
+                ["FUNDAMENTOS DEL RESPALDO Y RECUPERACIÓN","CREACIÓN DE COPIAS DE SEGURIDAD","RESTAURACIÓN DE BASES DE DATOS"]))
         ]
     },
     {
-        n: "IV", activa: false, estado: "PRÓXIMAMENTE",
-        titulo: "Unidad IV · Próximas actividades",
-        desc: "Esta unidad aún no tiene evidencias publicadas.",
-        semanas: []
+        n:"IV",activa:true,estado:"EN CURSO",
+        titulo:"Monitoreo, Optimización del Rendimiento y Proyecto Final",
+        desc:"SQL Server Profiler, fundamentos del tuning, procesamiento de consultas, medición del rendimiento y documentación del proyecto final SIGIPMET.",
+        semanas:[
+            semana(13,"Monitoreo con SQL Server Profiler",[
+                A(1,"Actividad 1 · SQL Server Profiler",[
+                    P("Actividad 1 · SQL Server Profiler","Semana 13/Actividad_1_Semana_13_SQL_Server_Profiler.pdf"),
+                    P("Infografía 01 · SQL Server Profiler (PDF)","Semana 13/Infografia_Semana_13_SQL_Server_Profiler.pdf")
+                ])
+            ]),
+            semana(14,"Optimización y Medición del Rendimiento",[
+                A(1,"Actividad 1 · Fundamentos del Tuning",[
+                    P("Actividad 1 · Fundamentos del Tuning","Semana 14/Actividad_1_Semana_14_Fundamentos_del_Tuning(1).pdf"),
+                    I("Infografía 01 · Fundamentos del Tuning","Semana 14/Infografia_1_Fundamentos_del_Tuning.png")
+                ]),
+                A(2,"Actividad 2 · Procesamiento de Consultas",[
+                    P("Actividad 2 · Procesamiento de Consultas","Semana 14/Actividad_2_Semana_14_Procesamiento_de_Consultas(1).pdf"),
+                    I("Infografía 02 · Procesamiento de Consultas","Semana 14/Infografia_2_Procesamiento_de_Consultas.png")
+                ]),
+                A(3,"Actividad 3 · Medición del Rendimiento",[
+                    P("Actividad 3 · Medición del Rendimiento","Semana 14/Actividad_3_Semana_14_Medicion_del_Rendimiento(1).pdf"),
+                    I("Infografía 03 · Medición del Rendimiento","Semana 14/Infografia_3_Medicion_del_Rendimiento.png")
+                ])
+            ]),
+            semana(15,"Semana 15 · Evidencias pendientes"),
+            semana(16,"Proyecto Final · SIGIPMET",[
+                A(1,"Proyecto Final · Entregables SIGIPMET",[
+                    P("Informe Final SIGIPMET","Semana 16/SIGIPMET_Informe_Final.pdf"),
+                    P("Manual Técnico SIGIPMET","Semana 16/SIGIPMET_Manual_Tecnico.pdf"),
+                    P("Plan de Pruebas SIGIPMET","Semana 16/SIGIPMET_Plan_de_Pruebas.pdf"),
+                    P("Anexo de Evidencias SIGIPMET","Semana 16/SIGIPMET_Anexo_Evidencias.pdf"),
+                    P("Presentación SIGIPMET","Semana 16/SIGIPMET_Presentacion.pdf")
+                ])
+            ])
+        ]
     }
 ];
 
-const pad = n => String(n).padStart(2, "0");
-
-function itemHTML(it, lb) {
-    const [t, k, x, ti] = it;
-    if (k === "sql") return `<a class="act-item" href="${encodeURI(x)}" download><i class="fa-solid fa-database"></i>${t}</a>`;
-    if (k === "doc") return `<a class="act-item" href="${encodeURI(x)}" download><i class="fa-solid fa-file-word"></i>${t}</a>`;
-    if (k === "link") return `<a class="act-item" href="${x}"><i class="fa-solid fa-arrow-up-right-from-square"></i>${t}</a>`;
-    const ic = k === "pdf" ? "fa-file-pdf" : "fa-image";
-    return `<button type="button" class="act-item" data-kind="${k}" data-target="${x}" data-title="${ti || t}" data-week="${lb}"><i class="fa-solid ${ic}"></i>${t}</button>`;
+// RENDERIZACIÓN DE UNIDADES
+function itemHTML([t,k,x],lb) {
+    if(k==="sql") return '<a class="act-item" href="'+esc(encodeURI(x))+'" download><i class="fa-solid fa-database"></i>'+esc(t)+'</a>';
+    return '<button type="button" class="act-item" data-kind="'+esc(k)+'" data-target="'+esc(x)+'" data-title="'+esc(t)+'" data-week="'+esc(lb)+'"><i class="fa-solid '+(k==="pdf"?"fa-file-pdf":"fa-image")+'"></i>'+esc(t)+'</button>';
 }
-
-function semanaHTML(s, activa) {
-    const lb = "SEMANA " + pad(s.n);
-    const tieneContenido = !!(s.pdf || (s.acts && s.acts.length));
-    const pdf = s.pdf
-        ? `<button type="button" class="act-item pdf-main" data-kind="pdf" data-target="${s.pdf}" data-title="${s.titulo}" data-week="${lb}"><i class="fa-solid fa-file-pdf"></i>Ver PDF de la semana</button>`
-        : "";
-    const acts = (s.acts || []).map((a, ai) =>
-        `<div class="act-box" data-act="${ai + 1}"><h5><i class="fa-solid fa-folder"></i>${a.t}</h5>${a.items.map(i => itemHTML(i, lb)).join("")}</div>`
-    ).join("");
-    const cuerpo = tieneContenido
-        ? (pdf + acts)
-        : `<div class="wk-empty">${activa ? "Sin evidencias registradas todavía." : "Contenido por desarrollar."}</div>`;
-    return `<article class="week-card${tieneContenido ? "" : " week-locked"}" data-week-label="${lb}">
-        <div class="week-card-main">
-            <div class="week-number">${pad(s.n)}</div>
-            <div class="week-content"><span>${lb}</span><h3>${s.titulo}</h3></div>
-        </div>
-        <div class="wk-body">${cuerpo}</div>
-    </article>`;
+function semanaHTML(s) {
+    const lb="SEMANA "+pad(s.n), tiene=!!(s.pdf||s.acts.length);
+    const pdf=s.pdf?itemHTML(["Ver PDF de la semana","pdf",s.pdf],lb).replace('class="act-item"','class="act-item pdf-main"'):"";
+    const acts=s.acts.map(a=>'<div class="act-box"'+(a.numero!==null?' data-act="'+a.numero+'"':'')+'><h5><i class="fa-solid fa-folder"></i>'+esc(a.t)+'</h5>'+a.items.map(i=>itemHTML(i,lb)).join("")+'</div>').join("");
+    return '<article class="week-card'+(tiene?"":" week-locked")+'" data-week-label="'+lb+'"><div class="week-card-main"><div class="week-number">'+pad(s.n)+'</div><div class="week-content"><span>'+lb+'</span><h3>'+esc(s.titulo)+'</h3></div></div><div class="wk-body">'+(tiene?pdf+acts:'<div class="wk-empty">Sin evidencias registradas todavía.</div>')+'</div></article>';
 }
-
-function unidadHTML(u, i) {
-    const semanas = u.semanas || Array.from({ length: 4 }, (_, k) => ({ n: i * 4 + k + 1, titulo: "Semana " + pad(i * 4 + k + 1) }));
-    const material = u.material
-        ? `<div class="material-card" tabindex="0" role="button" data-kind="pdf" data-target="${u.material.pdf}" data-title="${u.material.t}" data-week="MATERIAL DE LECTURA">
-            <div class="material-icon"><i class="fa-solid fa-book-open"></i></div>
-            <div class="material-content"><span>UNIDAD ${u.n} · TEORÍA DE APOYO</span><h3>${u.material.t}</h3></div>
-           </div>`
-        : "";
-    return `<details class="unit-block"${u.activa ? " open" : ""}>
-        <summary>
-            <span class="unit-badge">UNIDAD ${u.n}</span>
-            <h3>${u.titulo}</h3>
-            <span class="unit-state${u.activa ? " on" : u.estado === "COMPLETADA" ? " done" : ""}">${u.estado}</span>
-            <i class="fa-solid fa-chevron-down chev"></i>
-        </summary>
-        <div class="unit-body">
-            <p class="unit-desc">${u.desc}</p>
-            ${material}
-            <div class="unit-weeks">
-                ${semanas.map(s => semanaHTML(s, u.activa)).join("")}
-            </div>
-        </div>
-    </details>`;
+function unidadHTML(u) {
+    const material=u.material?'<div class="material-card" tabindex="0" role="button" data-kind="pdf" data-target="'+esc(u.material.pdf)+'" data-title="'+esc(u.material.t)+'" data-week="MATERIAL DE LECTURA"><div class="material-icon"><i class="fa-solid fa-book-open"></i></div><div class="material-content"><span>UNIDAD '+u.n+' · TEORÍA DE APOYO</span><h3>'+esc(u.material.t)+'</h3></div></div>':"";
+    return '<details class="unit-block"'+(u.activa?" open":"")+'><summary><span class="unit-badge">UNIDAD '+u.n+'</span><h3>'+esc(u.titulo)+'</h3><span class="unit-state'+(u.activa?" on":u.estado==="COMPLETADA"?" done":"")+'">'+esc(u.estado)+'</span><i class="fa-solid fa-chevron-down chev"></i></summary><div class="unit-body"><p class="unit-desc">'+esc(u.desc)+'</p>'+material+'<div class="unit-weeks">'+u.semanas.map(semanaHTML).join("")+'</div></div></details>';
 }
+$("unidades").innerHTML=UNIDADES.map(unidadHTML).join("");
 
-$("unidades").innerHTML = UNIDADES.map(unidadHTML).join("");
-
-
-const loginScreen = $("login-screen");
-const loginForm = $("loginForm");
-const loginError = $("loginError");
-const adminBtn = $("adminBtn");
-
+// ACCESO ADMINISTRADOR: DEMOSTRACIÓN LOCAL
+const loginScreen=$("login-screen"),loginForm=$("loginForm"),loginError=$("loginError"),adminBtn=$("adminBtn");
 function setRole(role) {
-    document.body.dataset.role = role;
-    document.dispatchEvent(new CustomEvent("rolechanged", { detail: { role } }));
-    adminBtn.innerHTML = role === "admin"
-        ? '<i class="fa-solid fa-right-from-bracket"></i> SALIR DE ADMIN'
-        : '<i class="fa-solid fa-user-shield"></i> ADMINISTRADOR';
+    document.body.dataset.role=role;
+    document.dispatchEvent(new CustomEvent("rolechanged",{detail:{role}}));
+    adminBtn.innerHTML=role==="admin"?'<i class="fa-solid fa-right-from-bracket"></i> SALIR DE ADMIN':'<i class="fa-solid fa-user-shield"></i> ADMINISTRADOR';
 }
-
-function cerrarLogin() {
-    loginForm.reset();
-    loginError.textContent = "";
-    loginScreen.classList.add("hidden");
-}
-
-adminBtn.addEventListener("click", function () {
-    if (document.body.dataset.role === "admin") { setRole("guest"); return; }
-    loginScreen.classList.remove("hidden");
-    setTimeout(() => $("usuario").focus(), 100);
+function cerrarLogin(){loginForm.reset();loginError.textContent="";loginScreen.classList.add("hidden")}
+adminBtn.addEventListener("click",()=>{
+    if(document.body.dataset.role==="admin"){setRole("guest");return}
+    loginScreen.classList.remove("hidden");$("usuario").focus();
 });
-
-$("backToAccessBtn").addEventListener("click", cerrarLogin);
-
-loginForm.addEventListener("submit", function (e) {
+$("backToAccessBtn").addEventListener("click",cerrarLogin);
+loginForm.addEventListener("submit",e=>{
     e.preventDefault();
-    if ($("usuario").value.trim() === "Rafael" && $("password").value === "123456") {
-        cerrarLogin();
-        setRole("admin");
-        $("evidencias").scrollIntoView({ behavior: "smooth" });
-    } else {
-        loginError.textContent = "⚠ ACCESO DENEGADO · DATOS INCORRECTOS";
-        $("password").value = "";
-    }
+    if($("usuario").value.trim()==="Rafael"&&$("password").value==="123456"){
+        cerrarLogin();setRole("admin");$("evidencias").scrollIntoView({behavior:"smooth"});
+    }else{loginError.textContent="ACCESO DENEGADO · DATOS INCORRECTOS";$("password").value=""}
 });
 
-
-const chatWindow = $("chatWindow");
-const chatInput = $("chatInput");
-const chatMessages = $("chatMessages");
-
-$("chatToggle").addEventListener("click", function () {
-    chatWindow.classList.toggle("active");
-    if (chatWindow.classList.contains("active")) setTimeout(() => chatInput.focus(), 100);
-});
-$("chatClose").addEventListener("click", () => chatWindow.classList.remove("active"));
-
-function addMessage(text, type) {
-    const m = document.createElement("div");
-    m.classList.add("message", type === "bot" ? "bot-message" : "user-message");
-    if (type === "bot") m.innerHTML = `<div class="message-label">RAKION AI</div>${text}`;
-    else m.textContent = text;
-    chatMessages.appendChild(m);
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+// VISOR DE IMÁGENES Y PDF
+const infographicModal=$("infographicModal"),pdfModal=$("pdfModal");
+let currentBlobUrl=null;
+function liberarBlob(){if(currentBlobUrl){URL.revokeObjectURL(currentBlobUrl);currentBlobUrl=null}}
+function nombreArchivo(src){return src.split("/").pop().split("?")[0]}
+function abrirImagen(src,title,week,nombre=nombreArchivo(src)){
+    $("infographicBody").classList.remove("zoomed");$("infographicBody").scrollTop=0;$("infographicBody").scrollLeft=0;
+    const url=src.startsWith("data:")||src.startsWith("blob:")?src:encodeURI(src);
+    $("infographicViewer").src=url;$("infographicViewer").alt=title;
+    $("infographicDownload").href=url;$("infographicDownload").download=nombre;
+    $("infographicOriginal").href=url;$("infographicModalTitle").textContent=title;
+    $("infographicModalWeek").textContent=(week||"SEMANA")+" · EVIDENCIA";
+    infographicModal.classList.add("active");infographicModal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");
 }
-
-// RAKION AI: catálogo conectado directamente a las unidades y evidencias del portafolio.
-// Asistente local por reglas: no envía mensajes a servidores externos.
-const normalizar = value => String(value).toLowerCase().normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-const escaparChat = value => String(value).replace(/[&<>"']/g, c => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-})[c]);
-const SEMANAS_NOMBRES = {
-    1: "Formulación del proyecto y arquitecturas",
-    2: "Motores de datos y reglamento",
-    3: "Modelamiento físico y scripts SQL",
-    4: "Validación y cuestionario",
-    5: "Microsoft Azure: cuenta, servidor, tablas y conexión",
-    6: "Arquitectura física, almacenamiento y filegroups",
-    7: "Almacenamiento y administración de filegroups",
-    8: "Esquemas lógicos e indexación",
-    9: "Red, autenticación y conectividad remota",
-    10: "Seguridad, respaldos automatizados y monitoreo",
-    11: "Autenticación, logins, roles y permisos",
-    12: "Copias de seguridad y restauración"
+function closeInfographic(){infographicModal.classList.remove("active");infographicModal.setAttribute("aria-hidden","true");$("infographicViewer").removeAttribute("src");document.body.classList.remove("modal-open")}
+$("infographicZoom").onclick=()=>$("infographicBody").classList.add("zoomed");
+$("infographicFit").onclick=()=>{$("infographicBody").classList.remove("zoomed");$("infographicBody").scrollTop=0;$("infographicBody").scrollLeft=0};
+$("infographicModalClose").onclick=closeInfographic;
+infographicModal.onclick=e=>{if(e.target===infographicModal)closeInfographic()};
+function clearPdf(){liberarBlob();$("pdfViewer").removeAttribute("src");$("pdfViewerWrap").style.display="none";$("pdfEmptyState").style.display="flex";$("pdfDownload").hidden=true}
+function showPdf(url,nombre){
+    $("pdfViewer").src=url;$("pdfViewerWrap").style.display="block";$("pdfEmptyState").style.display="none";
+    $("pdfDownload").href=url;$("pdfDownload").download=nombre||nombreArchivo(url)||"documento.pdf";$("pdfDownload").hidden=false;
+}
+function abrirPdf(url,title,week){
+    clearPdf();$("pdfModalWeek").textContent=week||"SEMANA";$("pdfModalTitle").textContent=title||"";
+    $("pdfFixedPath").value=url||"";$("pdfFileInput").value="";
+    if(url)showPdf(encodeURI(url),nombreArchivo(url));
+    pdfModal.classList.add("active");document.body.classList.add("modal-open");
+}
+function closePdfModal(){pdfModal.classList.remove("active");document.body.classList.remove("modal-open");clearPdf();$("pdfFileInput").value=""}
+$("pdfModalClose").onclick=closePdfModal;pdfModal.onclick=e=>{if(e.target===pdfModal)closePdfModal()};
+$("pdfFileInput").onchange=()=>{
+    const f=$("pdfFileInput").files[0];if(!f)return;
+    if(f.type!=="application/pdf"){alert("Selecciona un PDF.");return}
+    clearPdf();currentBlobUrl=URL.createObjectURL(f);showPdf(currentBlobUrl,f.name);
 };
-const EXPLICACIONES = [
-    { keys: [/conectividad remota|configuracion de red|tcp ip|puerto sql/], titulo:"Conectividad SQL Server", texto:"La semana 9 incluye configuración de red y conectividad remota, políticas de autenticación y validación de conexiones. Consulta las actividades 1 a 3 para los procedimientos documentados.", semana:9 },
-    { keys: [/sql server agent|automatizacion de respaldo|monitoreo basico|modelos de recuperacion/], titulo:"Administración de SQL Server", texto:"La semana 10 documenta modelos de recuperación, roles y permisos, automatización de respaldos con SQL Server Agent y monitoreo del servidor.", semana:10 },
-    { keys: [/login|usuario de base de datos|roles fijos|roles personalizados|grant|deny|revoke|metodo de autenticacion/], titulo:"Seguridad y control de acceso", texto:"La semana 11 contiene actividades sobre autenticación, creación de logins y usuarios, roles fijos y personalizados, y control de acceso con GRANT, DENY y REVOKE.", semana:11 },
-    { keys: [/restauracion|restore database|copias de seguridad|backup database|fundamentos del respaldo/], titulo:"Respaldo y restauración", texto:"La semana 12 reúne fundamentos de respaldo y recuperación, creación de copias de seguridad y restauración de bases de datos. Consulta los PDF para los pasos concretos.", semana:12 },
-    { keys: [/arquitectura centralizada|centralizada/], titulo:"Arquitectura centralizada", texto:"En una arquitectura centralizada, el almacenamiento y el procesamiento principales residen en un sistema central. Facilita el control, pero requiere planificar disponibilidad y escalabilidad. Material: Unidad I, semana 1, actividad 1.", semana:1 },
-    { keys: [/cliente servidor|cliente-servidor/], titulo:"Arquitectura cliente-servidor", texto:"El cliente solicita servicios y el servidor de base de datos atiende consultas y operaciones. Es un modelo habitual para aplicaciones empresariales. Unidad I, semana 1.", semana:1 },
-    { keys: [/arquitectura distribuida|distribuida/], titulo:"Arquitectura distribuida", texto:"Distribuye datos o procesamiento entre varios nodos. Exige considerar coordinación, consistencia, redes y tolerancia a fallos. Unidad I, semana 1.", semana:1 },
-    { keys: [/multitenencia|multi tenant|multi-tenant/], titulo:"Arquitectura en la nube y multitenencia", texto:"La multitenencia permite compartir infraestructura entre diferentes clientes con aislamiento lógico. En la semana 1 hay una infografía específica sobre nube y multitenencia.", semana:1 },
-    { keys: [/sgbd|dbms|gestor de base|gestores de base/], titulo:"Sistemas de gestión de bases de datos", texto:"Un SGBD administra almacenamiento, consultas, integridad, acceso y recuperación. El portafolio compara SQL Server, MySQL, Oracle, PostgreSQL y MongoDB en la semana 2, actividad 3; además incluye conceptos de SGBD en las semanas 1 y 3.", semana:2 },
-    { keys: [/mysql|postgresql|oracle|mongodb|sql server/], titulo:"Motores de bases de datos", texto:"La Unidad I, semana 2, incluye infografías de SQL Server, MySQL, Oracle, PostgreSQL y MongoDB. Sus modelos, licencias y características pueden variar; consulta cada material desde la semana 2.", semana:2 },
-    { keys: [/reglamento|grados y titulos|grados titulos/], titulo:"Reglamento y base de datos de Grados y Títulos", texto:"En la semana 2 se encuentran ocho infografías sobre capítulos del Reglamento de Grados y Títulos; en la semana 3 hay un script SQL de Grados y Títulos, y en la semana 5 un manual de Azure relacionado.", semana:2 },
-    { keys: [/cadena editorial|editorial/], titulo:"Proyecto Cadena Editorial", texto:"La Unidad I incluye el script CadenaEditorial.sql en la semana 3 y el cuestionario resuelto, script e infografías del cuestionario en la semana 4. Puedes abrir o descargar esas evidencias desde el portafolio.", semana:3 },
-    { keys: [/material informatico|empresa material/], titulo:"Empresa de Material Informático", texto:"La semana 3, actividad 2, contiene el script EmpresaMaterialInformatico.sql como evidencia del modelamiento físico.", semana:3 },
-    { keys: [/cuestionario|sustentacion|validacion/], titulo:"Cuestionario y validación", texto:"La semana 4 de la Unidad I reúne un cuestionario PDF, un script SQL y veinte infografías de preguntas y respuestas. El contenido detallado se consulta abriendo cada evidencia.", semana:4 },
-    { keys: [/seguridad corporativa|alta disponibilidad|rbac|respaldo|auditoria/], titulo:"Seguridad y administración de SQL Server", texto:"La Unidad III reúne las semanas 9, 10, 11 y 12: conectividad, autenticación, seguridad, respaldos, monitoreo, roles, permisos y restauración.", semana:10 },
-    { keys: [/flashback|monitoreo de servidores|optimizacion del desempeno|recuperacion/], titulo:"Recuperación y administración de accesos", texto:"La Unidad III incluye autenticación, logins, roles, permisos, copias de seguridad y restauración de bases de datos (semanas 9 a 12). La Unidad IV aún no tiene evidencias publicadas.", semana:12 },
-    { keys: [/azure sql|azure|nube/], titulo:"Microsoft Azure y Azure SQL", texto:"<strong>Azure</strong> es la plataforma en la nube donde se puede crear un servidor lógico y una base de datos Azure SQL. En la <strong>semana 5</strong> se documentan la cuenta, el servidor, las tablas y la conexión con SSMS. Para conectarse, hay que usar el nombre real del servidor, una autenticación válida y reglas de red apropiadas.", semana:5 },
-    { keys: [/ssms|management studio|conexion/], titulo:"Conexión con SQL Server Management Studio", texto:"<strong>SSMS</strong> permite administrar SQL Server y Azure SQL Database. Se indica el servidor, el método de autenticación y las credenciales autorizadas. En Azure se comprueba que el firewall permita la IP del cliente. Consulta la <strong>semana 5, actividad 4</strong>.", semana:5 },
-    { keys: [/create table|crear tabla|creacion de tabla|clave primaria|primary key/], titulo:"Creación de tablas", texto:"<strong>CREATE TABLE</strong> define columnas, tipos de datos y restricciones. Una <strong>PRIMARY KEY</strong> identifica cada fila y <strong>FOREIGN KEY</strong> permite relacionar tablas. Consulta la <strong>semana 5, actividad 3</strong> y su manual.", semana:5 },
-    { keys: [/filegroup|grupo de archivos/], titulo:"Filegroups en SQL Server", texto:"Un <strong>filegroup</strong> agrupa archivos de datos para administrar su ubicación y crecimiento. Puede usarse para distribuir objetos y planificar el almacenamiento. Las semanas <strong>6 y 7</strong> incluyen infografías sobre creación, asignación, filegroup predeterminado y solo lectura.", semana:6 },
-    { keys: [/mdf|ndf|ldf|archivo primario|archivo secundario/], titulo:"Archivos de bases de datos", texto:"En SQL Server, <strong>.mdf</strong> suele identificar el archivo de datos principal, <strong>.ndf</strong> archivos de datos secundarios y <strong>.ldf</strong> el registro de transacciones. Las infografías de las semanas 6 y 7 tratan su organización y monitoreo.", semana:6 },
-    { keys: [/pagina|extent|autogrowth|crecimiento|tamano inicial/], titulo:"Páginas, extents y crecimiento", texto:"SQL Server organiza datos en <strong>páginas</strong> de 8 KB y <strong>extents</strong> de ocho páginas (64 KB). <strong>Autogrowth</strong> define cómo crece un archivo cuando necesita espacio; debe configurarse y monitorearse. Revisa las infografías 05, 07 y 10 de las semanas 6 y 7.", semana:6 },
-    { keys: [/particion|partition/], titulo:"Particionamiento de tablas", texto:"El <strong>particionamiento</strong> divide lógicamente los datos de una tabla o índice en particiones según una función y un esquema. Puede ayudar a administrar conjuntos grandes de datos. Revisa la infografía 09 de las semanas 6 y 7.", semana:7 },
-    { keys: [/schema|esquema logico|esquemas/], titulo:"Esquemas lógicos", texto:"Un <strong>esquema</strong> es un espacio de nombres para organizar objetos como tablas y vistas. Se crea con <code>CREATE SCHEMA</code>; por ejemplo, <code>Ventas.Pedido</code>. La <strong>semana 8</strong> contiene las infografías 01 a 03 sobre organización y uso de esquemas.", semana:8 },
-    { keys: [/clustered|nonclustered|indice agrupado|indice no agrupado/], titulo:"Índices clustered y nonclustered", texto:"Un índice <strong>clustered</strong> determina el orden lógico de las filas en el nivel hoja; una tabla admite uno. Un índice <strong>nonclustered</strong> es una estructura separada con claves y localizadores de filas. Consulta la infografía 05 de la <strong>semana 8</strong>.", semana:8 },
-    { keys: [/include|columnas incluidas|cubriente|key lookup/], titulo:"Índices con INCLUDE", texto:"La cláusula <code>INCLUDE</code> agrega columnas no clave al nivel hoja de un índice nonclustered. Puede cubrir consultas y evitar lecturas adicionales, aunque aumenta el almacenamiento y el costo de mantenimiento. Consulta la infografía 07 de la <strong>semana 8</strong>.", semana:8 },
-    { keys: [/indice filtrado|indices filtrados|filtered index/], titulo:"Índices filtrados", texto:"Un <strong>índice filtrado</strong> incluye solo filas que cumplen un predicado <code>WHERE</code>, por ejemplo pedidos pendientes. Puede ahorrar espacio y acelerar consultas específicas. Consulta la infografía 08 de la <strong>semana 8</strong>.", semana:8 },
-    { keys: [/fragmentacion|reorganize|rebuild|mantenimiento/], titulo:"Mantenimiento de índices", texto:"La <strong>fragmentación</strong> se puede examinar con <code>sys.dm_db_index_physical_stats</code>. <code>ALTER INDEX ... REORGANIZE</code> reorganiza el índice y <code>... REBUILD</code> lo reconstruye. La decisión depende del tamaño, la carga y las mediciones reales; consulta la infografía 09 de la <strong>semana 8</strong>.", semana:8 },
-    { keys: [/dmv|index usage|indices usados|uso de indices/], titulo:"Monitoreo de índices", texto:"Las vistas de administración dinámica, como <code>sys.dm_db_index_usage_stats</code>, permiten observar búsquedas, exploraciones y actualizaciones de índices. Los contadores pueden reiniciarse, así que deben interpretarse con contexto. Consulta la infografía 10 de la <strong>semana 8</strong>.", semana:8 },
-    { keys: [/indice|indexacion|index/], titulo:"Indexación", texto:"Un <strong>índice</strong> ayuda a localizar filas sin recorrer toda la tabla en ciertos planes de consulta. Su utilidad depende de filtros, uniones, ordenamientos y selectividad. La <strong>semana 8</strong> incluye diez infografías sobre tipos, diseño, cobertura y mantenimiento.", semana:8 }
-];
-function datosSemana(n) {
-    for (const u of UNIDADES) {
-        const s = (u.semanas || []).find(w => w.n === n);
-        if (s) return { unidad:u, semana:s };
-    }
-    return null;
-}
-function listaEvidencias(n) {
-    const info = datosSemana(n);
-    if (!info) return [];
-    const result = [];
-    if (info.semana.pdf) result.push({ titulo:"PDF de la semana", tipo:"pdf", ruta:info.semana.pdf });
-    for (const act of info.semana.acts || []) {
-        for (const [titulo,tipo,ruta] of act.items || []) result.push({ titulo, tipo, ruta, actividad:act.t });
-    }
-    return result;
-}
-function botonSemana(n) {
-    return `<button type="button" class="rakion-action" data-rakion-week="${n}">↗ Ver semana ${n}</button>`;
-}
-function botonEvidencia(n, indice, titulo) {
-    const item=listaEvidencias(n)[indice];
-    const descarga=item && item.ruta ? `<button type="button" class="rakion-action rakion-download" data-rakion-download="${n}:${indice}">↓ Descargar</button>` : '';
-    return `<button type="button" class="rakion-action rakion-file" data-rakion-file="${n}:${indice}" title="Abrir ${escaparChat(titulo)}">↗ Abrir archivo</button>${descarga}`;
-}
-function enlaceSeccion(id, titulo) {
-    return `<button type="button" class="rakion-action" data-rakion-section="${id}">↗ ${escaparChat(titulo)}</button>`;
-}
-function listaEvidenciasConIndice(n) {
-    return listaEvidencias(n).map((item, indice)=>({...item,indice}));
-}
-function resumenSemana(n, listar=false) {
-    const info=datosSemana(n);
-    if (!info) return 'Esa semana aún no figura en el catálogo.';
-    const e=listaEvidenciasConIndice(n), imgs=e.filter(x=>x.tipo==='img').length, pdfs=e.filter(x=>x.tipo==='pdf').length;
-    let out=`<strong>SEMANA ${String(n).padStart(2,'0')} · UNIDAD ${info.unidad.n}</strong><br>${escaparChat(info.semana.titulo)}<br><br>`;
-    out+=`Material disponible: <strong>${imgs} infografías</strong> y <strong>${pdfs} PDF</strong>.`;
-    const acts=info.semana.acts||[];
-    if(acts.length) out+=`<br><br><strong>Actividades:</strong><br>${acts.map(a=>'• '+escaparChat(a.t)).join('<br>')}`;
-    if(listar) out+=`<br><br><strong>Documentos disponibles:</strong><br>${e.map(x=>`<div class="rakion-result"><span>${escaparChat(x.titulo)} <small>(${x.tipo.toUpperCase()})</small></span>${botonEvidencia(n,x.indice,x.titulo)}</div>`).join('')}`;
-    return out+`<br><br>${botonSemana(n)}`;
-}
-function resumenUnidad(roman) {
-    const u=UNIDADES.find(x=>x.n===roman);
-    if(!u) return 'No se encontró la unidad.';
-    const sem=u.semanas||[];
-    return `<strong>UNIDAD ${roman} · ${escaparChat(u.estado)}</strong><br>${escaparChat(u.titulo)}<br><br>${escaparChat(u.desc)}<br><br>${sem.map(s=>`• Semana ${s.n}: ${escaparChat(s.titulo)} ${botonSemana(s.n)}`).join('<br>')||'Contenido por desarrollar.'}<br><br>${enlaceSeccion('trabajos','Ver todas las unidades')}`;
-}
-function buscarEvidencias(q, semana=null) {
-    const palabras=normalizar(q).replace(/\b(busca|buscar|encuentra|donde|esta|ver|mostrar|abrir|evidencia|infografia|manual|pdf|archivo|de|la|el|en|sobre|quiero|necesito|actividad|semana|numero|nro)\b/g,' ').replace(/\b[0-9]+\b/g,' ').trim().split(' ').filter(x=>x.length>2);
-    if(!palabras.length) return null;
-    const resultados=[];
-    for(const u of UNIDADES) for(const s of u.semanas||[]) {
-        if(semana!==null && s.n!==semana) continue;
-        for(const item of listaEvidenciasConIndice(s.n)) {
-            const nombre=normalizar(item.titulo+' '+(item.actividad||'')+' '+item.ruta);
-            const puntos=palabras.reduce((v,p)=>v+(nombre.includes(p)?1:0),0);
-            if(puntos>=Math.max(1,Math.ceil(palabras.length*.55))) resultados.push({item,semana:s.n,puntos});
-        }
-    }
-    resultados.sort((a,b)=>b.puntos-a.puntos);
-    if(!resultados.length) return null;
-    return `<strong>Resultados (${resultados.length}):</strong><br>${resultados.slice(0,8).map(r=>`<div class="rakion-result"><span>Semana ${r.semana} · ${escaparChat(r.item.titulo)}</span>${botonEvidencia(r.semana,r.item.indice,r.item.titulo)}</div>`).join('')}${resultados.length>8?'<br>Mostrando los 8 resultados más relevantes.':''}`;
-}
-function abrirArchivoRakion(n,indice) {
-    const item=listaEvidencias(n)[indice];
-    if(!item) { addMessage('No encontré ese archivo en el catálogo.', 'bot');return; }
-    chatWindow.classList.remove('active');
-    const week='SEMANA '+String(n).padStart(2,'0');
-    if(item.tipo==='img') abrirImagen(item.ruta,item.titulo,week);
-    else if(item.tipo==='pdf') abrirPdf(item.ruta,item.titulo,week);
-    else window.open(encodeURI(item.ruta),'_blank','noopener,noreferrer');
-}
-function abrirSeccionRakion(id) {
-    const el=document.getElementById(id);
-    if(!el) return;
-    chatWindow.classList.remove('active');
-    el.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function menuRakion() {
-    return `<strong>CENTRO DE AYUDA · RAKION AI</strong><br>Accede directamente a los materiales del portafolio, consulta contenidos y revisa ejemplos SQL.<br><br>`+
-      Array.from({length:12},(_,i)=>i+1).map(botonSemana).join(' ')+`<br>${enlaceSeccion('trabajos','Todas las unidades')} ${enlaceSeccion('contacto','Contacto')}<br><br><strong>Consultas sugeridas:</strong><br>• «Abre la infografía 8 de la semana 8»<br>• «Muéstrame las arquitecturas de la semana 1»<br>• «¿Qué gestores de bases de datos se estudian en la semana 2?»<br>• «¿Qué scripts SQL hay en la semana 3?»<br>• «Descargar infografía 3 de la semana 4»<br>• «Muéstrame los manuales de la semana 5»<br>• «Muéstrame los PDF de la semana 9»<br>• «Abre la actividad 4 de la semana 11»<br>• «¿Qué contiene la semana 12?»<br>• «Explica CREATE SCHEMA con un ejemplo»<br>• «¿Qué diferencia hay entre clustered y nonclustered?»<br>• «¿Cómo conecto Azure SQL con SSMS?»`;
-}
-const SQL_RAKION=[
- {p:/create schema|crear esquema|esquema logico/,titulo:'Crear un esquema',sql:'CREATE SCHEMA Ventas;\nGO',exp:'Los esquemas organizan objetos y permiten administrar permisos. Antes de crear uno, verifica que no exista.',semana:8},
- {p:/create table|crear tabla|tabla sql/,titulo:'Crear una tabla',sql:'CREATE TABLE dbo.Ejemplo (\n  Id INT PRIMARY KEY,\n  Nombre NVARCHAR(100) NOT NULL\n);',exp:'CREATE TABLE define columnas, tipos y restricciones. Es un ejemplo didáctico que puedes adaptar.',semana:5},
- {p:/create index|indice nonclustered|crear indice/,titulo:'Crear un índice no agrupado',sql:'CREATE NONCLUSTERED INDEX IX_Ejemplo_Nombre\nON dbo.Ejemplo (Nombre);',exp:'Un índice puede acelerar búsquedas, pero añade costo de almacenamiento y escritura. Comprueba primero que la tabla exista.',semana:8},
- {p:/sys\.indexes|ver indices|listar indices/,titulo:'Consultar índices',sql:'SELECT name, type_desc, is_unique\nFROM sys.indexes\nWHERE object_id = OBJECT_ID(\'dbo.Ejemplo\');',exp:'sys.indexes permite revisar los índices de un objeto en la base de datos actual.',semana:8},
- {p:/filegroup|grupo de archivos/,titulo:'Consultar filegroups',sql:'SELECT name, type_desc, is_default\nFROM sys.filegroups;',exp:'Muestra los grupos de archivos de datos registrados en la base actual. Azure SQL Database puede tener restricciones distintas de SQL Server.',semana:6}
-];
-function ejemploSQLRakion(q) {
-    const caso=SQL_RAKION.find(x=>x.p.test(q));
-    if(!caso) return null;
-    return `<strong>${caso.titulo}</strong><br><pre class="rakion-code">${escaparChat(caso.sql)}</pre>${caso.exp}<br><br>${botonSemana(caso.semana)}`;
-}
-const AYUDA_RAKION=menuRakion();
-function getBotResponse(question) {
-    const q=normalizar(question);
-    if(!q) return AYUDA_RAKION;
-    if(/^(hola|buenas|buenos dias|buenas tardes)/.test(q)) return '¡Hola! Soy <strong>RAKION AI</strong>, tu guía del portafolio académico.<br><br>'+AYUDA_RAKION;
-    if(/ayuda|que puedes hacer|opciones|preguntas|menu|inicio del chat/.test(q)) return AYUDA_RAKION;
-    if(/contacto|correo|email|escribir al autor/.test(q)) return 'Puedes acceder a la sección de contacto del portafolio. '+enlaceSeccion('contacto','Ir a Contacto');
-    if(/ir a (inicio|portada)|ver inicio/.test(q)) return 'Te llevo a la portada. '+enlaceSeccion('inicio','Ir al inicio');
-    if(/ir a (trabajos|evidencias|unidades)|ver trabajos/.test(q)) return 'Accede a la sección de unidades y evidencias. '+enlaceSeccion('trabajos','Ir a trabajos');
-    if(/codigo de estudiante|codigo de rafael|matricula/.test(q)) return 'Código académico del portafolio: <strong>T04119C</strong>.';
-    if(/quien es rafael|quien es el autor|^rafael$/.test(q)) return '<strong>Rafael Max Cajahuaringa Camasca</strong>, estudiante de Ingeniería de Sistemas y Computación en la UPLA y autor del portafolio.';
-    if(/carrera|que estudia/.test(q)) return 'Ingeniería de Sistemas y Computación · UPLA.';
-    if(/universidad|upla/.test(q)) return 'Universidad Peruana Los Andes (UPLA). '+enlaceSeccion('inicio','Ver presentación');
-    if(/docente|profesor|raul|fernandez/.test(q)) return 'Docente registrado: <strong>Mg. Raúl Enrique Fernández Bejarano</strong>.';
-    if(/curso|asignatura/.test(q)&&!/semana/.test(q)) return 'Asignatura: <strong>Base de Datos II</strong>. Código: <strong>332151</strong>. Modalidad: presencial.';
-    if(/administrador|invitado|permisos del portafolio/.test(q)) return 'Las evidencias son consultables en modo invitado. Los cambios requieren los controles administrativos del sitio.';
-    const semanaMatch=q.match(/\b(?:semana|sem)\s*0?([1-9]|1[0-6])\b/);
-    const n=semanaMatch?Number(semanaMatch[1]):null;
-    const numFile=q.match(/\b(?:infografia|manual|archivo|pdf)\s*(?:numero|nro|n|no)?\s*0?([1-9]|10)\b/);
-    if(n!==null && numFile && /abr|ver|mostr|busc|llev|ir|encontr|quiero|necesito|descarg/.test(q)) {
-        const num=Number(numFile[1]);
-        const clase=/manual/.test(q)?'manual':/pdf/.test(q)?'pdf':'infografia';
-        const coincidencias=listaEvidenciasConIndice(n).filter(x=>normalizar(x.titulo).includes(clase==='infografia'?'infografia':clase));
-        const item=coincidencias.find(x=>new RegExp('(?:infografia|manual)\\s*0?'+num+'\\b').test(normalizar(x.titulo)))||coincidencias[num-1];
-        if(item) return `<strong>Archivo localizado:</strong><br>${escaparChat(item.titulo)}<br>${botonEvidencia(n,item.indice,item.titulo)}`;
-    }
-    const actMatch=q.match(/\bactividad\s*0?([1-4])\b/);
-    if(n!==null && actMatch && /abr|ver|mostr|busc|llev|ir|encontr|descarg|actividad/.test(q)) {
-        const unit=UNIDADES.find(u=>(u.semanas||[]).some(s=>s.n===n));
-        const sem=unit?.semanas?.find(s=>s.n===n);
-        const actividad=sem?.acts?.[Number(actMatch[1])-1];
-        if(actividad) {
-            const arr=listaEvidenciasConIndice(n).filter(x=>actividad.items.some(it=>it[2]===x.ruta));
-            if(arr.length) return `<strong>Semana ${n} · Actividad ${actMatch[1]}</strong><br>`+arr.map(x=>`<div class="rakion-result"><span>${escaparChat(x.titulo)}</span>${botonEvidencia(n,x.indice,x.titulo)}</div>`).join('');
-        }
-    }
-    if(n!==null && /manual|infografia|pdf|evidencia|archivo|lista|todas|contenido|que hay|mostrar|abrir|ver/.test(q)) {
-        const tipo=/manual/.test(q)?'manual':/infografia/.test(q)?'img':/pdf/.test(q)?'pdf':null;
-        if(tipo) {
-            const arr=listaEvidenciasConIndice(n).filter(x=>tipo==='manual'?normalizar(x.titulo).includes('manual'):x.tipo===tipo);
-            if(arr.length) return `<strong>Semana ${n} · ${arr.length} resultados</strong><br>`+arr.map(x=>`<div class="rakion-result"><span>${escaparChat(x.titulo)}</span>${botonEvidencia(n,x.indice,x.titulo)}</div>`).join('');
-        }
-        return resumenSemana(n,true);
-    }
-    if(n!==null) return resumenSemana(n,false);
-    const unit=q.match(/\bunidad\s*(iv|iii|ii|i|[1-4])\b/);
-    if(unit) return resumenUnidad(({'1':'I','2':'II','3':'III','4':'IV'})[unit[1]]||unit[1].toUpperCase());
-    if(/cuantas|cantidad|total|resumen|todas las semanas/.test(q)&&/evidencia|infografia|pdf|manual|semana/.test(q)) {
-        return `<strong>RESUMEN GENERAL · UNIDADES I, II, III Y IV</strong><br>`+Array.from({length:12},(_,i)=>i+1).map(n=>{const a=listaEvidencias(n);return `• Semana ${n}: ${a.filter(x=>x.tipo==='img').length} infografías, ${a.filter(x=>x.tipo==='pdf').length} PDF, ${a.filter(x=>x.tipo==='sql').length} SQL ${botonSemana(n)}`}).join('<br>')+`<br><br>Las semanas 9 a 12 contienen nuevos documentos PDF.`;
-    }
-    if(/sql|consulta|codigo|ejemplo|script|sintaxis|como crear|como consultar/.test(q)) {
-        const ej=ejemploSQLRakion(q);
-        if(ej) return ej;
-    }
-    if(/diferencia|comparar|comparacion|versus| vs /.test(q)) {
-        if(/clustered|nonclustered|agrupad/.test(q)) return '<strong>CLUSTERED vs NONCLUSTERED</strong><br>El índice clustered determina la organización de las filas en el nivel hoja; solo puede existir uno por tabla. Los nonclustered son estructuras separadas que referencian las filas. Su conveniencia depende de las consultas y la carga de escritura.<br>'+botonSemana(8);
-        if(/mdf|ndf|ldf/.test(q)) return '<strong>MDF / NDF / LDF</strong><br>MDF: archivo principal de datos; NDF: archivo secundario de datos; LDF: registro de transacciones. Revisa almacenamiento en la semana 6.<br>'+botonSemana(6);
-        if(/schema|esquema|indice/.test(q)) return '<strong>Esquema e índice</strong><br>El esquema agrupa y organiza objetos lógicamente; el índice es una estructura para facilitar accesos a datos. Ambos se estudian en la semana 8.<br>'+botonSemana(8);
-    }
-    if(/que es|que son|explica|explicame|concepto|diferencia entre/.test(q)) {
-        const tema=EXPLICACIONES.find(x=>x.keys.some(re=>re.test(q)));
-        if(tema) return `<strong>${tema.titulo}</strong><br>${tema.texto}<br><br>${botonSemana(tema.semana)}`;
-    }
-    if(/busca|buscar|encuentra|donde|abrir|ver|mostrar|manual|infografia|evidencia|archivo|pdf/.test(q)) {
-        const result=buscarEvidencias(q);
-        if(result) return result;
-    }
-    const tema=EXPLICACIONES.find(x=>x.keys.some(re=>re.test(q)));
-    if(tema) return `<strong>${tema.titulo}</strong><br>${tema.texto}<br><br>${botonSemana(tema.semana)}`;
-    return buscarEvidencias(q)||'No tengo una respuesta exacta para esa pregunta. Soy un asistente local basado en el contenido registrado, no un servicio de IA generativa. '+AYUDA_RAKION;
-}
-function irASemana(n) {
-    const target=[...document.querySelectorAll('.week-card')].find(el=>el.dataset.weekLabel === 'SEMANA '+String(n).padStart(2,'0'));
-    if(!target) return;
-    const details=target.closest('details');
-    if(details) details.open=true;
-    chatWindow.classList.remove('active');
-    target.scrollIntoView({behavior:'smooth',block:'start'});
-    target.style.transition='box-shadow .25s';
-    target.style.boxShadow='0 0 0 2px var(--cyan), 0 0 22px rgba(0,229,255,.3)';
-    setTimeout(()=>target.style.boxShadow='',2400);
-}
-chatMessages.addEventListener('click',event=>{
-    const btn=event.target.closest('[data-rakion-week]');
-    if(btn) irASemana(Number(btn.dataset.rakionWeek));
-    const file=event.target.closest('[data-rakion-file]');
-    if(file){const [n,i]=file.dataset.rakionFile.split(':').map(Number);abrirArchivoRakion(n,i);}
-    const download=event.target.closest('[data-rakion-download]');
-    if(download){
-        const [n,i]=download.dataset.rakionDownload.split(':').map(Number);
-        const item=listaEvidencias(n)[i];
-        if(item && item.ruta){const a=document.createElement('a');a.href=encodeURI(item.ruta);a.download=item.ruta.split('/').pop();document.body.appendChild(a);a.click();a.remove();}
-    }
-    const section=event.target.closest('[data-rakion-section]');
-    if(section) abrirSeccionRakion(section.dataset.rakionSection);
+$("pdfFixedLoad").onclick=()=>{
+    const ruta=$("pdfFixedPath").value.trim();
+    if(!ruta)return;
+    if(/^[a-z][a-z0-9+.-]*:/i.test(ruta)&&!/^https?:/i.test(ruta)){alert("Ruta no permitida.");return}
+    clearPdf();showPdf(encodeURI(ruta));
+};
+document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-kind]");
+    if(!b)return;
+    const {kind,target,title,week}=b.dataset;
+    if(kind==="img")abrirImagen(target,title,week);
+    if(kind==="pdf")abrirPdf(target,title,week);
 });
-function sendQuestion(question) {
-    question=question.trim();
-    if(!question) return;
-    addMessage(question,'user');
-    chatInput.value='';
-    setTimeout(()=>addMessage(getBotResponse(question),'bot'),220);
-}
-$('chatForm').addEventListener('submit',function(e){e.preventDefault();sendQuestion(chatInput.value)});
-[
-    ['Inicio','Ir a inicio'],['Trabajos','Ir a trabajos'],['Contacto','Ir a contacto'],
-    ['Semana 1','Mostrar evidencias semana 1'],['Semana 2','Mostrar evidencias semana 2'],
-    ['Semana 3','Mostrar evidencias semana 3'],['Semana 4','Mostrar evidencias semana 4'],
-    ['Semana 5','Mostrar evidencias semana 5'],['Semana 6','Mostrar evidencias semana 6'],
-    ['Semana 7','Mostrar evidencias semana 7'],['Semana 8','Mostrar evidencias semana 8'],
-    ['Semana 9','Mostrar evidencias semana 9'],['Semana 10','Mostrar evidencias semana 10'],
-    ['Semana 11','Mostrar evidencias semana 11'],['Semana 12','Mostrar evidencias semana 12'],
-    ['Manuales S5','Mostrar manuales de semana 5'],['Infografías S8','Mostrar infografías semana 8'],
-    ['SQL: tablas','Ejemplo SQL CREATE TABLE'],['SQL: índices','Ejemplo SQL CREATE INDEX'],
-    ['Filegroups','¿Qué es un filegroup?'],['Azure','¿Qué es Azure SQL?'],
-    ['Esquemas','¿Qué es un esquema lógico?'],['Índices','Diferencia entre clustered y nonclustered'],
-    ['Unidad I','Unidad I'],['Unidad II','Unidad II'],['Unidad III','Unidad III'],['Unidad IV','Unidad IV'],['Ayuda','¿Qué puedes hacer?']
-].forEach(([label,question])=>{
-    const btn=document.createElement('button');btn.type='button';btn.className='quick-btn';
-    btn.textContent=label;btn.addEventListener('click',()=>sendQuestion(question));
-    $('quickQuestions').appendChild(btn);
+document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){if(pdfModal.classList.contains("active"))closePdfModal();if(infographicModal.classList.contains("active"))closeInfographic();if(!loginScreen.classList.contains("hidden"))cerrarLogin()}
+    const b=e.target.closest?.(".material-card[data-kind]");
+    if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();b.click()}
 });
+$("musicToggle").onclick=async()=>{
+    const a=$("bgMusic"),b=$("musicToggle"),i=b.querySelector("i");
+    if(a.paused){try{await a.play();b.classList.add("playing");i.className="fa-solid fa-pause"}catch{alert('Verifica que musica.mp3 exista.')}}else{a.pause();b.classList.remove("playing");i.className="fa-solid fa-play"}
+};
 
-
-const musicToggle = $("musicToggle");
-const bgMusic = $("bgMusic");
-
-musicToggle.addEventListener("click", function () {
-    const icon = musicToggle.querySelector("i");
-    if (bgMusic.paused) {
-        bgMusic.play().then(function () {
-            musicToggle.classList.add("playing");
-            icon.className = "fa-solid fa-pause";
-        }).catch(function () {
-            alert('No se pudo reproducir la música. Verifica que "musica.mp3" exista en la carpeta principal.');
-        });
-    } else {
-        bgMusic.pause();
-        musicToggle.classList.remove("playing");
-        icon.className = "fa-solid fa-play";
-    }
-});
-
-
-const infographicModal = $("infographicModal");
-const infographicViewer = $("infographicViewer");
-
-function abrirImagen(src, title, week) {
-    document.getElementById('infographicBody').classList.remove('zoomed');
-    document.getElementById('infographicBody').scrollTop=0;
-    const archivo = src.split('/').pop().split('?')[0];
-    const dl=document.getElementById('infographicDownload');
-    dl.href=encodeURI(src); dl.download=archivo;
-    document.getElementById('infographicOriginal').href=encodeURI(src);
-    infographicViewer.src = encodeURI(src);
-    infographicViewer.alt = title;
-    $("infographicModalTitle").textContent = title;
-    $("infographicModalWeek").textContent = (week || "SEMANA") + " · EVIDENCIA";
-    infographicModal.classList.add("active");
-    infographicModal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
+// INTEGRACIÓN CON EL CRUD EXISTENTE
+const EVID=new Map();
+function dataUrlABlob(d){
+    const [h,b]=d.split(","),bin=atob(b),u=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    return new Blob([u],{type:h.match(/:(.*?);/)[1]});
 }
-
-function closeInfographic() {
-    infographicModal.classList.remove("active");
-    infographicModal.setAttribute("aria-hidden", "true");
-    infographicViewer.src = "";
-    document.body.classList.remove("modal-open");
+function nombreEvidencia(ev){
+    const mime=String(ev.archivo).match(/^data:([^;]+);/i)?.[1]||"";
+    const ext=ev.tipo==="pdf"?"pdf":({"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif","image/svg+xml":"svg"}[mime]||"img");
+    return String(ev.titulo||"evidencia").replace(/[^\p{L}\p{N} _.-]/gu,"_").replace(/\.(pdf|png|jpe?g|webp|gif|svg)$/i,"")+"."+ext;
 }
-
-document.getElementById('infographicZoom').addEventListener('click',()=>document.getElementById('infographicBody').classList.add('zoomed'));
-document.getElementById('infographicFit').addEventListener('click',()=>{const b=document.getElementById('infographicBody');b.classList.remove('zoomed');b.scrollTop=0;b.scrollLeft=0;});
-$("infographicModalClose").addEventListener("click", closeInfographic);
-infographicModal.addEventListener("click", e => { if (e.target === infographicModal) closeInfographic(); });
-
-
-const pdfModal = $("pdfModal");
-const pdfViewer = $("pdfViewer");
-const pdfViewerWrap = $("pdfViewerWrap");
-const pdfEmptyState = $("pdfEmptyState");
-const pdfFileInput = $("pdfFileInput");
-const pdfFixedPath = $("pdfFixedPath");
-let currentBlobUrl = null;
-
-function liberarBlob() {
-    if (currentBlobUrl) {
-        URL.revokeObjectURL(currentBlobUrl);
-        currentBlobUrl = null;
-    }
+function abrirEvidenciaGuardada(id){
+    const ev=EVID.get(String(id));if(!ev?.archivo)return;
+    const week="SEMANA "+pad(ev.semanaNumero),nombre=nombreEvidencia(ev);
+    if(ev.tipo==="pdf"){abrirPdf("",ev.titulo,week);currentBlobUrl=URL.createObjectURL(dataUrlABlob(ev.archivo));showPdf(currentBlobUrl,nombre)}
+    else abrirImagen(ev.archivo,ev.titulo,week,nombre);
 }
-
-function showPdf(url) {
-    liberarBlob();
-    pdfViewer.src = url;
-    pdfViewerWrap.style.display = "block";
-    pdfEmptyState.style.display = "none";
-}
-
-function clearPdf() {
-    liberarBlob();
-    pdfViewer.src = "";
-    pdfViewerWrap.style.display = "none";
-    pdfEmptyState.style.display = "flex";
-}
-
-function abrirPdf(url, title, week) {
-    const dl=document.getElementById('pdfDownload');
-    dl.href=url?encodeURI(url):'#';
-    dl.download=url?url.split('/').pop().split('?')[0]:'documento.pdf';
-    dl.hidden=!url;
-    $("pdfModalWeek").textContent = week || "SEMANA";
-    $("pdfModalTitle").textContent = title || "";
-    pdfFixedPath.value = url || "";
-    pdfFileInput.value = "";
-    clearPdf();
-    if (url) showPdf(url);
-    pdfModal.classList.add("active");
-    document.body.classList.add("modal-open");
-}
-
-function closePdfModal() {
-    pdfModal.classList.remove("active");
-    document.body.classList.remove("modal-open");
-    clearPdf();
-    pdfFileInput.value = "";
-}
-
-document.addEventListener("click", function (e) {
-    const el = e.target.closest("[data-kind]");
-    if (!el) return;
-    const { kind, target, title, week } = el.dataset;
-    if (kind === "img") abrirImagen(target, title, week);
-    if (kind === "pdf") abrirPdf(target, title, week);
-});
-
-document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-        if (pdfModal.classList.contains("active")) closePdfModal();
-        if (infographicModal.classList.contains("active")) closeInfographic();
-        if (!loginScreen.classList.contains("hidden")) cerrarLogin();
-        return;
-    }
-    const el = e.target.closest && e.target.closest(".material-card[data-kind]");
-    if (el && (e.key === "Enter" || e.key === " ")) {
-        e.preventDefault();
-        el.click();
-    }
-});
-
-$("pdfModalClose").addEventListener("click", closePdfModal);
-pdfModal.addEventListener("click", e => { if (e.target === pdfModal) closePdfModal(); });
-
-pdfFileInput.addEventListener("change", function () {
-    const file = pdfFileInput.files[0];
-    if (!file) return;
-    if (file.type !== "application/pdf") {
-        alert("Por favor selecciona un archivo PDF.");
-        return;
-    }
-    const url = URL.createObjectURL(file);
-    showPdf(url);
-    currentBlobUrl = url;
-});
-
-$("pdfFixedLoad").addEventListener("click", function () {
-    const path = pdfFixedPath.value.trim();
-    if (path) showPdf(path);
-});
-
-const EVID = new Map();
-
-function dataUrlABlob(d) {
-    const [h, b] = d.split(",");
-    const bin = atob(b);
-    const u = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    return new Blob([u], { type: h.match(/:(.*?);/)[1] });
-}
-
-function abrirEvidenciaGuardada(id) {
-    const ev = EVID.get(Number(id));
-    if (!ev || !ev.archivo) return;
-    const week = "SEMANA " + pad(ev.semanaNumero);
-    if (ev.tipo === "pdf") {
-        abrirPdf("", ev.titulo, week);
-        const url = URL.createObjectURL(dataUrlABlob(ev.archivo));
-        showPdf(url);
-        currentBlobUrl = url;
-    } else {
-        abrirImagen(ev.archivo, ev.titulo, week);
-    }
-}
-
-async function integrarEvidencias() {
+let revisionEvidencias=0;
+async function integrarEvidencias(){
+    if(typeof window.obtenerTodasLasEvidencias!=="function")return;
+    const revision=++revisionEvidencias;
     let lista;
-    try { lista = await window.obtenerTodasLasEvidencias(); } catch (err) { return; }
+    try{lista=await window.obtenerTodasLasEvidencias()}catch{return}
+    if(revision!==revisionEvidencias||!Array.isArray(lista))return;
     EVID.clear();
-    document.querySelectorAll(".wk-body").forEach(function (body) {
-        body.querySelectorAll("[data-ev], .act-box.dyn").forEach(n => n.remove());
+    document.querySelectorAll(".wk-body").forEach(b=>b.querySelectorAll("[data-ev],.act-box.dyn").forEach(e=>e.remove()));
+    lista.forEach(ev=>{
+        EVID.set(String(ev.id),ev);
+        const card=document.querySelector('.week-card[data-week-label="SEMANA '+pad(ev.semanaNumero)+'"]');
+        if(!card)return;
+        const body=card.querySelector(".wk-body"),num=Number(ev.actividadNumero);
+        if(!Number.isInteger(num)||num<1||num>9)return;
+        let box=body.querySelector('.act-box[data-act="'+num+'"]');
+        if(!box){box=document.createElement("div");box.className="act-box dyn";box.dataset.act=num;box.innerHTML='<h5><i class="fa-solid fa-folder"></i>Actividad '+num+'</h5>';const next=[...body.querySelectorAll(".act-box")].find(b=>Number(b.dataset.act)>num);body.insertBefore(box,next||null)}
+        const b=document.createElement("button");b.type="button";b.className="act-item";b.dataset.ev=ev.id;
+        const i=document.createElement("i");i.className="fa-solid "+(ev.tipo==="pdf"?"fa-file-pdf":"fa-image");b.append(i,ev.titulo);box.appendChild(b);
     });
-    lista.forEach(function (ev) {
-        EVID.set(ev.id, ev);
-        const card = document.querySelector(`.week-card[data-week-label="SEMANA ${pad(ev.semanaNumero)}"]`);
-        if (!card) return;
-        const body = card.querySelector(".wk-body");
-        let box = body.querySelector(`.act-box[data-act="${ev.actividadNumero}"]`);
-        if (!box) {
-            box = document.createElement("div");
-            box.className = "act-box dyn";
-            box.dataset.act = ev.actividadNumero;
-            box.innerHTML = `<h5><i class="fa-solid fa-folder"></i>Actividad ${ev.actividadNumero}</h5>`;
-            const next = [...body.querySelectorAll(".act-box")].find(b => Number(b.dataset.act) > ev.actividadNumero);
-            if (next) body.insertBefore(box, next); else body.appendChild(box);
-        }
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "act-item";
-        btn.dataset.ev = ev.id;
-        const ic = document.createElement("i");
-        ic.className = "fa-solid " + (ev.tipo === "pdf" ? "fa-file-pdf" : "fa-image");
-        btn.append(ic, ev.titulo);
-        box.appendChild(btn);
-    });
-    document.querySelectorAll(".wk-body").forEach(function (body) {
-        const vacio = !body.querySelector(".act-box, .pdf-main");
-        const ph = body.querySelector(".wk-empty");
-        if (vacio && !ph) {
-            const d = document.createElement("div");
-            d.className = "wk-empty";
-            d.textContent = "Sin evidencias registradas todavía.";
-            body.appendChild(d);
-        } else if (!vacio && ph) {
-            ph.remove();
-        }
+    document.querySelectorAll(".wk-body").forEach(body=>{
+        const existe=!!body.querySelector(".act-box,.pdf-main"),ph=body.querySelector(".wk-empty");
+        body.closest(".week-card")?.classList.toggle("week-locked",!existe);
+        if(existe&&ph)ph.remove();
+        if(!existe&&!ph){const d=document.createElement("div");d.className="wk-empty";d.textContent="Sin evidencias registradas todavía.";body.appendChild(d)}
     });
 }
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ev]");if(b)abrirEvidenciaGuardada(b.dataset.ev)});
+new MutationObserver(integrarEvidencias).observe($("crudContador"),{childList:true,characterData:true,subtree:true});
+window.addEventListener("load",integrarEvidencias);
 
-document.addEventListener("click", function (e) {
-    const b = e.target.closest("[data-ev]");
-    if (b) abrirEvidenciaGuardada(b.dataset.ev);
+// RAKION AI: CATÁLOGO, BUSCADOR Y RESPUESTAS
+const chatWindow=$("chatWindow"),chatInput=$("chatInput"),chatMessages=$("chatMessages");
+$("chatToggle").onclick=()=>{chatWindow.classList.toggle("active");if(chatWindow.classList.contains("active"))chatInput.focus()};
+$("chatClose").onclick=()=>chatWindow.classList.remove("active");
+function addMessage(text,type){const m=document.createElement("div");m.className="message "+(type==="bot"?"bot-message":"user-message");if(type==="bot")m.innerHTML='<div class="message-label">RAKION AI</div>'+text;else m.textContent=text;chatMessages.appendChild(m);chatMessages.scrollTop=chatMessages.scrollHeight}
+function datosSemana(n){for(const u of UNIDADES){const s=u.semanas.find(w=>w.n===n);if(s)return{unidad:u,semana:s}}return null}
+function listaEvidencias(n){
+    const info=datosSemana(n);if(!info)return[];
+    const r=[];
+    if(info.semana.pdf)r.push({titulo:"PDF de la semana",tipo:"pdf",ruta:info.semana.pdf});
+    for(const a of info.semana.acts)for(const [titulo,tipo,ruta] of a.items)r.push({titulo,tipo,ruta,actividad:a.t,numero:a.numero});
+    for(const ev of EVID.values())if(Number(ev.semanaNumero)===n&&ev.archivo)r.push({titulo:ev.titulo,tipo:ev.tipo==="pdf"?"pdf":"img",ruta:"",numero:Number(ev.actividadNumero),actividad:"Actividad "+ev.actividadNumero,id:ev.id});
+    return r.map((x,indice)=>({...x,indice}));
+}
+const botonSemana=n=>'<button type="button" class="rakion-action" data-rakion-week="'+n+'">↗ Ver semana '+n+'</button>';
+const enlaceSeccion=(id,t)=>'<button type="button" class="rakion-action" data-rakion-section="'+id+'">↗ '+esc(t)+'</button>';
+function botonEvidencia(n,x){
+    const ref=x.id!==undefined?'data-rakion-saved="'+esc(x.id)+'"':'data-rakion-file="'+n+':'+x.indice+'"';
+    const dl=x.id!==undefined?'data-rakion-saved-download="'+esc(x.id)+'"':'data-rakion-download="'+n+':'+x.indice+'"';
+    return '<button type="button" class="rakion-action rakion-file" '+ref+'>↗ Abrir archivo</button><button type="button" class="rakion-action rakion-download" '+dl+'>↓ Descargar</button>';
+}
+function listado(n,arr){return arr.map(x=>'<div class="rakion-result"><span>'+esc(x.titulo)+' <small>('+x.tipo.toUpperCase()+')</small></span>'+botonEvidencia(n,x)+'</div>').join("")}
+const esInfografia=x=>x.tipo==="img"||normalizar(x.titulo).includes("infografia");
+function resumenSemana(n,mostrar=false){
+    const info=datosSemana(n);if(!info)return"Esa semana no existe.";
+    const a=listaEvidencias(n);
+    return '<strong>SEMANA '+pad(n)+' · UNIDAD '+info.unidad.n+'</strong><br>'+esc(info.semana.titulo)+'<br><br>'+
+        (a.length?a.length+' evidencias: '+a.filter(x=>x.tipo==="pdf").length+' PDF, '+a.filter(x=>x.tipo==="img").length+' imágenes y '+a.filter(x=>x.tipo==="sql").length+' SQL.':"Sin evidencias registradas todavía.")+
+        (n===13?"<br>La infografía se encuentra en PDF.":"")+
+        (info.semana.acts.length?"<br><br>"+info.semana.acts.map(x=>"• "+esc(x.t)).join("<br>"):"")+
+        (mostrar?"<br>"+listado(n,a):"")+"<br>"+botonSemana(n);
+}
+function resumenUnidad(n){
+    const u=UNIDADES.find(x=>x.n===n);if(!u)return"No encontré esa unidad.";
+    return '<strong>UNIDAD '+n+' · '+u.estado+'</strong><br>'+esc(u.titulo)+'<br><br>'+esc(u.desc)+'<br><br>'+u.semanas.map(s=>'• Semana '+s.n+': '+esc(s.titulo)+' '+botonSemana(s.n)).join("<br>");
+}
+function menuRakion(){
+    return '<strong>CENTRO DE AYUDA · RAKION AI</strong><br>Consulta las cuatro unidades, semanas 1–16, documentos e infografías.<br><br>'+
+        Array.from({length:16},(_,i)=>botonSemana(i+1)).join(" ")+
+        '<br><br>'+enlaceSeccion("trabajos","Todas las unidades")+' '+enlaceSeccion("contacto","Contacto")+
+        '<br><br><strong>Preguntas sugeridas:</strong><br>• Abre la infografía 8 de la semana 8<br>• Abre la actividad 4 de la semana 11<br>• ¿Qué es SQL Server Profiler?<br>• Descarga la infografía 3 de la semana 14<br>• Muéstrame los entregables de la semana 16<br>• Abre el informe final de SIGIPMET';
+}
+const TEMAS=[
+    [/sql server profiler|profiler|trazas sql/,"SQL Server Profiler",13,"Permite observar eventos y analizar la actividad y duración de las consultas de SQL Server. La semana 13 incluye la actividad y su infografía PDF."],
+    [/procesamiento de consultas|plan de ejecucion|optimizador/,"Procesamiento de consultas",14,"El motor analiza, optimiza y ejecuta consultas. Los planes de ejecución permiten identificar operaciones costosas."],
+    [/medicion del rendimiento|statistics io|statistics time|lecturas logicas/,"Medición del rendimiento",14,"Compara duración, CPU y lecturas lógicas antes y después de un cambio, en condiciones equivalentes."],
+    [/tuning|optimizacion del rendimiento|optimizacion del desempeno/,"Fundamentos del Tuning",14,"El tuning diagnostica y optimiza el rendimiento mediante mediciones y ajustes de consultas, índices y configuración."],
+    [/sigipmet|proyecto final/,"Proyecto Final SIGIPMET",16,"Consulta los cinco entregables: informe final, manual técnico, plan de pruebas, anexo de evidencias y presentación."],
+    [/crud|crear leer actualizar eliminar/,"CRUD",16,"Create, Read, Update y Delete son las operaciones de crear, consultar, actualizar y eliminar registros."],
+    [/mongodb|nosql/,"MongoDB",2,"MongoDB es un gestor NoSQL orientado a documentos, organizado en colecciones."],
+    [/conectividad remota|configuracion de red|tcp ip/,"Conectividad SQL Server",9,"Se configura el acceso de red y se validan las conexiones autorizadas."],
+    [/sql server agent|automatizacion de respaldo|modelos de recuperacion/,"Administración SQL Server",10,"La semana 10 incluye recuperación, seguridad, respaldos automatizados y monitoreo."],
+    [/login|roles fijos|roles personalizados|grant|deny|revoke|autenticacion/,"Control de acceso",11,"GRANT concede permisos, DENY los deniega y REVOKE retira asignaciones de permisos."],
+    [/restauracion|backup|copias de seguridad|respaldo/,"Respaldo y recuperación",12,"Los respaldos permiten recuperar datos ante pérdidas; la restauración debe comprobarse mediante pruebas."],
+    [/centralizada/,"Arquitectura centralizada",1,"El almacenamiento y procesamiento se concentran en un sistema central."],
+    [/cliente servidor/,"Arquitectura cliente-servidor",1,"El cliente solicita servicios y el servidor atiende consultas y operaciones."],
+    [/distribuida/,"Arquitectura distribuida",1,"Distribuye datos o procesamiento entre varios nodos."],
+    [/multitenencia/,"Multitenencia",1,"Distintos usuarios o clientes comparten infraestructura con aislamiento lógico."],
+    [/sgbd|dbms|gestor de base/,"Sistemas de gestión de bases de datos",2,"Los SGBD administran almacenamiento, consultas, integridad, acceso y recuperación."],
+    [/mysql|postgresql|oracle|sql server/,"Motores de bases de datos",2,"La semana 2 compara gestores SQL Server, MySQL, Oracle, PostgreSQL y MongoDB."],
+    [/grados y titulos|reglamento/,"Grados y Títulos",2,"La semana 2 contiene ocho capítulos del reglamento y la semana 3 el script SQL."],
+    [/cadena editorial|editorial/,"Cadena Editorial",3,"Consulta el script de la semana 3 y el cuestionario de la semana 4."],
+    [/material informatico/,"Empresa de Material Informático",3,"La semana 3, actividad 2, contiene el script SQL del proyecto."],
+    [/cuestionario/,"Cuestionario Cadena Editorial",4,"La semana 4 contiene el cuestionario, el script y veinte infografías."],
+    [/azure|ssms|management studio/,"Azure SQL y SSMS",5,"Azure SQL permite crear bases de datos en la nube; SSMS sirve para administrar conexiones y objetos."],
+    [/create table|crear tabla|primary key/,"Creación de tablas",5,"CREATE TABLE define columnas, tipos de datos y restricciones; PRIMARY KEY identifica cada fila."],
+    [/filegroup|grupo de archivos/,"Filegroups",6,"Los filegroups agrupan archivos de datos y ayudan a administrar la ubicación del almacenamiento."],
+    [/mdf|ndf|ldf/,"Archivos SQL Server",6,"MDF suele ser el archivo principal, NDF el secundario y LDF el registro de transacciones."],
+    [/pagina|extent|autogrowth/,"Páginas y extents",6,"Las páginas tienen 8 KB y los extents ocho páginas; autogrowth define el crecimiento de archivos."],
+    [/particion/,"Particionamiento",7,"Divide lógicamente tablas o índices en particiones."],
+    [/schema|esquema/,"Esquemas lógicos",8,"Un esquema organiza objetos de base de datos dentro de un espacio de nombres."],
+    [/clustered|nonclustered/,"Índices clustered y nonclustered",8,"El clustered organiza las filas en el nivel hoja; los nonclustered son estructuras separadas."],
+    [/include|columnas incluidas/,"Índices con INCLUDE",8,"INCLUDE agrega columnas no clave al nivel hoja del índice."],
+    [/indice filtrado|indices filtrados/,"Índices filtrados",8,"Incluyen solo filas que cumplen un predicado WHERE."],
+    [/fragmentacion|rebuild|reorganize/,"Mantenimiento de índices",8,"La decisión de reorganizar o reconstruir debe basarse en tamaño, carga y mediciones."],
+    [/dmv|uso de indices/,"Monitoreo de índices",8,"Las vistas de administración dinámica permiten observar el uso de índices."],
+    [/indice|indexacion|index/,"Indexación",8,"Un índice puede facilitar el acceso a filas según filtros, uniones y selectividad."]
+];
+const SQL=[
+    [/create schema|crear esquema/,"Crear esquema","CREATE SCHEMA Ventas;\nGO",8],
+    [/create table|crear tabla/,"Crear tabla","CREATE TABLE dbo.Ejemplo (\n Id INT PRIMARY KEY,\n Nombre NVARCHAR(100) NOT NULL\n);",5],
+    [/create index|crear indice/,"Crear índice","CREATE NONCLUSTERED INDEX IX_Ejemplo_Nombre\nON dbo.Ejemplo (Nombre);",8],
+    [/ver indices|listar indices|sys indexes/,"Consultar índices","SELECT name, type_desc, is_unique\nFROM sys.indexes\nWHERE object_id = OBJECT_ID('dbo.Ejemplo');",8],
+    [/filegroup|grupo de archivos/,"Consultar filegroups","SELECT name, type_desc, is_default\nFROM sys.filegroups;",6]
+];
+const STOP=new Set("abre abrir ver mostrar muestra muestrame busca buscar encuentra encontrar quiero necesito descargar descarga dame el la los las un una de del en para por favor semana sem actividad actividades archivo archivos documento documentos pdf pdfs infografia infografias evidencia evidencias entregable entregables numero nro que hay contiene".split(" "));
+function buscar(q,items){
+    const palabras=q.split(" ").filter(p=>p.length>2&&!STOP.has(p));
+    if(!palabras.length)return[];
+    const r=items.map(x=>({x,p:palabras.filter(p=>normalizar(x.titulo+" "+(x.actividad||"")+" "+x.ruta).includes(p)).length})).filter(x=>x.p>=Math.max(1,Math.ceil(palabras.length*.6))).sort((a,b)=>b.p-a.p);
+    return r.filter(x=>x.p===r[0]?.p).map(x=>x.x);
+}
+function getBotResponse(pregunta){
+    const q=normalizar(pregunta);
+    if(!q||/^(hola|buenas|buenos dias)|ayuda|que puedes hacer|\bmenu\b/.test(q))return menuRakion();
+    if(/contacto|correo|email/.test(q))return enlaceSeccion("contacto","Ir a contacto");
+    if(/ir a (inicio|portada)|ver inicio/.test(q))return enlaceSeccion("inicio","Ir al inicio");
+    if(/ir a (trabajos|unidades|evidencias)|ver trabajos/.test(q))return enlaceSeccion("trabajos","Ir a trabajos");
+    if(/codigo de (estudiante|rafael)|matricula/.test(q))return "Código académico: <strong>T04119C</strong>.";
+    if(/quien es rafael|quien es el autor|^rafael$/.test(q))return "Rafael Max Cajahuaringa Camasca, estudiante de Ingeniería de Sistemas y Computación en la UPLA.";
+    if(/docente|profesor/.test(q))return "Mg. Raúl Enrique Fernández Bejarano.";
+    if(/carrera|que estudia/.test(q))return "Ingeniería de Sistemas y Computación · UPLA.";
+    const wm=q.match(/\b(?:semana|sem)\s*0?([1-9]|1[0-6])\b/), n=wm?Number(wm[1]):null;
+    const accion=/\b(abr\w*|ver|mostr\w*|muestr\w*|busc\w*|descarg\w*|quiero|necesito|dame)\b/.test(q);
+    const concepto=/que es|que son|explica|concepto|como funciona/.test(q);
+    const tema=TEMAS.find(x=>x[0].test(q));
+    if(n!==null){
+        let a=listaEvidencias(n);
+        if(!a.length)return resumenSemana(n);
+        if(concepto&&tema&&tema[2]===n)return '<strong>'+tema[1]+'</strong><br>'+tema[3]+'<br>'+botonSemana(n);
+        const act=q.match(/\bactividad\s*0?([1-9])\b/);
+        if(act)a=a.filter(x=>x.numero===Number(act[1]));
+        if(/infografias?/.test(q))a=a.filter(esInfografia);
+        else if(/\bpdfs?\b/.test(q))a=a.filter(x=>x.tipo==="pdf");
+        else if(/manual(?:es)?/.test(q))a=a.filter(x=>normalizar(x.titulo).includes("manual"));
+        const num=q.match(/\b(?:infografia|manual|pdf|archivo)\s*(?:numero|nro|n|no)?\s*0?([1-9]|10)\b/);
+        if(num){const k=Number(num[1]),x=a.find(v=>new RegExp("(?:infografia|manual)\\s*0?"+k+"\\b").test(normalizar(v.titulo)))||a[k-1];a=x?[x]:[]}
+        if(!a.length)return "No encontré ese archivo o actividad.<br>"+botonSemana(n);
+        const exactos=buscar(q,a);
+        if(exactos.length&&(accion||/informe|presentacion|pruebas|anexo|manual/.test(q)))a=exactos;
+        if(accion||act||num||/infografia|pdf|manual|evidencia|entregable|archivo|documento|contenido|que hay|que contiene/.test(q))return '<strong>Semana '+n+' · '+a.length+' resultados</strong><br>'+listado(n,a)+'<br>'+botonSemana(n);
+        return resumenSemana(n);
+    }
+    const u=q.match(/\bunidad\s*(iv|iii|ii|i|[1-4])\b/);
+    if(u)return resumenUnidad(({"1":"I","2":"II","3":"III","4":"IV"})[u[1]]||u[1].toUpperCase());
+    if(/todas las semanas|resumen general|cantidad|cuantas|cuantos|total/.test(q)&&/semana|evidencia|infografia|pdf|archivo/.test(q))return "<strong>RESUMEN GENERAL</strong><br>"+Array.from({length:16},(_,i)=>"Semana "+(i+1)+": "+listaEvidencias(i+1).length+" evidencias "+botonSemana(i+1)).join("<br>");
+    if(/sql|ejemplo|sintaxis|codigo|como crear/.test(q)){const s=SQL.find(x=>x[0].test(q));if(s)return '<strong>'+s[1]+'</strong><pre class="rakion-code">'+esc(s[2])+'</pre>'+botonSemana(s[3])}
+    if(accion){
+        let a=Array.from({length:16},(_,i)=>listaEvidencias(i+1).map(x=>({...x,semana:i+1}))).flat();
+        if(/sigipmet|proyecto final/.test(q))a=a.filter(x=>x.semana===16);
+        if(/infografia/.test(q))a=a.filter(esInfografia);
+        const r=buscar(q,a);
+        if(r.length)return '<strong>Archivos encontrados:</strong><br>'+r.slice(0,12).map(x=>'<div class="rakion-result"><span>Semana '+x.semana+' · '+esc(x.titulo)+'</span>'+botonEvidencia(x.semana,x)+'</div>').join("");
+        if(tema)return resumenSemana(tema[2],true);
+    }
+    if(tema)return '<strong>'+tema[1]+'</strong><br>'+tema[3]+'<br><br>'+botonSemana(tema[2]);
+    return "No tengo una respuesta exacta. Soy un asistente local basado en el catálogo; no utilizo IA generativa externa.<br><br>"+menuRakion();
+}
+function irASemana(n){
+    const t=document.querySelector('.week-card[data-week-label="SEMANA '+pad(n)+'"]');if(!t)return;
+    t.closest("details").open=true;chatWindow.classList.remove("active");t.scrollIntoView({behavior:"smooth",block:"start"});
+    t.style.boxShadow="0 0 0 2px var(--cyan),0 0 22px rgba(0,229,255,.3)";setTimeout(()=>t.style.boxShadow="",2400);
+}
+function descargar(url,nombre){const a=document.createElement("a");a.href=url;a.download=nombre;document.body.appendChild(a);a.click();a.remove()}
+chatMessages.addEventListener("click",e=>{
+    const w=e.target.closest("[data-rakion-week]");if(w){irASemana(Number(w.dataset.rakionWeek));return}
+    const s=e.target.closest("[data-rakion-section]");if(s){chatWindow.classList.remove("active");$(s.dataset.rakionSection)?.scrollIntoView({behavior:"smooth"});return}
+    const f=e.target.closest("[data-rakion-file],[data-rakion-download]");
+    if(f){
+        const dl=f.hasAttribute("data-rakion-download"),[n,i]=(dl?f.dataset.rakionDownload:f.dataset.rakionFile).split(":").map(Number),x=listaEvidencias(n)[i];if(!x)return;
+        if(dl){descargar(encodeURI(x.ruta),nombreArchivo(x.ruta));return}
+        chatWindow.classList.remove("active");const week="SEMANA "+pad(n);
+        if(x.tipo==="img")abrirImagen(x.ruta,x.titulo,week);else if(x.tipo==="pdf")abrirPdf(x.ruta,x.titulo,week);else descargar(encodeURI(x.ruta),nombreArchivo(x.ruta));return;
+    }
+    const b=e.target.closest("[data-rakion-saved],[data-rakion-saved-download]");if(!b)return;
+    const dl=b.hasAttribute("data-rakion-saved-download"),id=dl?b.dataset.rakionSavedDownload:b.dataset.rakionSaved,ev=EVID.get(id);
+    if(!ev?.archivo)return addMessage("La evidencia ya no está disponible.","bot");
+    if(dl){const url=URL.createObjectURL(dataUrlABlob(ev.archivo));descargar(url,nombreEvidencia(ev));setTimeout(()=>URL.revokeObjectURL(url),1000)}
+    else{chatWindow.classList.remove("active");abrirEvidenciaGuardada(id)}
 });
-
-new MutationObserver(integrarEvidencias).observe($("crudContador"), { childList: true, characterData: true, subtree: true });
+function sendQuestion(q){q=q.trim();if(!q)return;addMessage(q,"user");chatInput.value="";setTimeout(()=>addMessage(getBotResponse(q),"bot"),220)}
+$("chatForm").onsubmit=e=>{e.preventDefault();sendQuestion(chatInput.value)};
+const preguntas=[
+    ["Inicio","Ir a inicio"],["Trabajos","Ir a trabajos"],["Contacto","Contacto"],
+    ...Array.from({length:16},(_,i)=>["Semana "+(i+1),"Mostrar evidencias semana "+(i+1)]),
+    ["Manuales S5","Mostrar manuales semana 5"],["Infografías S8","Mostrar infografías semana 8"],
+    ["SQL: tablas","Ejemplo SQL CREATE TABLE"],["SQL: índices","Ejemplo SQL CREATE INDEX"],["Filegroups","¿Qué es un filegroup?"],["Azure","¿Qué es Azure SQL?"],["Esquemas","¿Qué es un esquema lógico?"],["Índices","Diferencia entre clustered y nonclustered"],
+    ["SQL Profiler","¿Qué es SQL Server Profiler?"],["Tuning","¿Qué es tuning?"],["Consultas","Explica procesamiento de consultas"],["Rendimiento","Explica medición del rendimiento"],
+    ["MongoDB","¿Qué es MongoDB?"],["CRUD","¿Qué es CRUD?"],["SIGIPMET","Mostrar entregables SIGIPMET"],
+    ["Informe final","Abre el informe final de SIGIPMET"],["Manual técnico","Abre el manual técnico de SIGIPMET"],
+    ...["I","II","III","IV"].map(u=>["Unidad "+u,"Unidad "+u]),["Ayuda","Ayuda"]
+];
+preguntas.forEach(([t,q])=>{const b=document.createElement("button");b.type="button";b.className="quick-btn";b.textContent=t;b.onclick=()=>sendQuestion(q);$("quickQuestions").appendChild(b)});
 </script>
-
 </body>
 </html>
