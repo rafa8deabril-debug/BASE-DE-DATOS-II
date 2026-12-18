@@ -31,6 +31,7 @@
 #unidades .unit-weeks .week-card{min-width:0;width:100%}
 #unidades .unit-weeks .week-content,#unidades .unit-weeks .wk-body,#unidades .unit-weeks .act-box{min-width:0}
 #unidades .unit-weeks .act-item{overflow-wrap:anywhere}
+#unidades .week-number.combined{font-size:clamp(14px,1.5vw,21px);letter-spacing:-1px;white-space:nowrap}
 body[data-role="guest"] #crudAdminPanel,body[data-role="guest"] .pdf-modal-actions{display:none!important}
 @media(max-width:1050px){#unidades .unit-weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#unidades .unit-weeks{grid-template-columns:minmax(0,1fr)}.infographic-modal{padding:4px!important}.infographic-modal-box{width:100%!important;height:98vh!important}.infographic-toolbar{gap:5px}.infographic-toolbar button,.infographic-toolbar a{padding:7px;font-size:11px}}
@@ -108,10 +109,10 @@ body[data-role="guest"] #crudAdminPanel,body[data-role="guest"] .pdf-modal-actio
                         <option value="SEMANA 01">Semana 01</option><option value="SEMANA 02">Semana 02</option><option value="SEMANA 03">Semana 03</option><option value="SEMANA 04">Semana 04</option>
                         <option value="SEMANA 05">Semana 05</option><option value="SEMANA 06">Semana 06</option><option value="SEMANA 07">Semana 07</option><option value="SEMANA 08">Semana 08</option>
                         <option value="SEMANA 09">Semana 09</option><option value="SEMANA 10">Semana 10</option><option value="SEMANA 11">Semana 11</option><option value="SEMANA 12">Semana 12</option>
-                        <option value="SEMANA 13">Semana 13</option><option value="SEMANA 14">Semana 14</option><option value="SEMANA 15">Semana 15</option><option value="SEMANA 16">Semana 16</option>
+                        <option value="SEMANA 13">Semana 13</option><option value="SEMANA 14">Semana 14 (bloque 14 y 15)</option><option value="SEMANA 15">Semana 15 (bloque 14 y 15)</option><option value="SEMANA 16">Semana 16</option>
                     </select></div>
                     <div class="crud-form-group"><label for="crudActividad">Actividad</label><select id="crudActividad" required>
-                        <option value="">Seleccionar actividad</option><option value="01">Actividad 01</option><option value="02">Actividad 02</option><option value="03">Actividad 03</option><option value="04">Actividad 04</option><option value="05">Actividad 05</option><option value="06">Actividad 06</option><option value="07">Actividad 07</option><option value="08">Actividad 08</option><option value="09">Actividad 09</option>
+                        <option value="">Seleccionar actividad</option><option value="01">Actividad 01</option><option value="02">Actividad 02</option><option value="03">Actividad 03</option><option value="04">Actividad 04</option><option value="05">Actividad 05</option><option value="06">Actividad 06</option><option value="07">Actividad 07</option><option value="08">Actividad 08</option><option value="09">Actividad 09</option><option value="10">Actividad 10</option><option value="11">Actividad 11</option><option value="12">Actividad 12</option>
                     </select></div>
                     <div class="crud-form-group crud-form-wide"><label for="crudTitulo">Título de la evidencia</label><input id="crudTitulo" type="text" maxlength="150" placeholder="Ej.: Arquitectura Centralizada" required></div>
                     <div class="crud-form-group crud-form-wide"><label for="crudDescripcion">Descripción</label><textarea id="crudDescripcion" rows="3" maxlength="400" placeholder="Describe brevemente la actividad..." required></textarea></div>
@@ -142,7 +143,7 @@ body[data-role="guest"] #crudAdminPanel,body[data-role="guest"] .pdf-modal-actio
     <button id="chatToggle" class="chat-toggle" aria-label="Abrir asistente"><i class="fa-solid fa-robot"></i></button>
     <div id="chatWindow" class="chat-window">
         <div class="chat-header"><div class="chat-header-info"><div class="bot-icon"><i class="fa-solid fa-robot"></i></div><div><h3>RAKION AI</h3><span><i class="fa-solid fa-circle"></i> ASISTENTE ACADÉMICO</span></div></div><button id="chatClose" class="chat-close" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div>
-        <div id="chatMessages" class="chat-messages"><div class="message bot-message"><div class="message-label">RAKION AI</div>Hola. Soy el asistente académico de <strong>Rafael Max Cajahuaringa Camasca</strong>.<br><br>Consulta las <strong>unidades I–IV, semanas 1–16</strong>, los documentos, infografías, SQL Server, Azure, seguridad, tuning y el proyecto SIGIPMET.<br><br>Prueba: <strong>«Abre el informe final de SIGIPMET»</strong>.</div></div>
+        <div id="chatMessages" class="chat-messages"><div class="message bot-message"><div class="message-label">RAKION AI</div>Hola. Soy el asistente académico de <strong>Rafael Max Cajahuaringa Camasca</strong>.<br><br>Consulta las <strong>unidades I–IV, semanas 1–16</strong>, incluyendo las semanas 14 y 15 juntas, los 12 temas de MongoDB de la semana 16 y las evidencias del proyecto final SIGIPMET.<br><br>Prueba: <strong>«Abre el informe final de SIGIPMET»</strong>.</div></div>
         <div id="quickQuestions" class="quick-questions"></div>
         <form id="chatForm" class="chat-input-area"><input type="text" id="chatInput" placeholder="Pregunta por una semana, evidencia o tema..." autocomplete="off"><button type="submit" aria-label="Enviar pregunta"><i class="fa-solid fa-paper-plane"></i></button></form>
     </div>
@@ -179,6 +180,27 @@ const semana = (n,titulo,acts=[],pdf) => ({n,titulo,acts,pdf});
 const img1 = "Semana 1/infografias/actividad-01/";
 const img2 = "Semana 1/infografias/actividad-02/";
 const s2 = "Semana 2/infografias/";
+const CARPETA_PROYECTO_FINAL = "Proyecto Final/";
+const PROYECTO_FINAL = 17; // Identificador interno; no se muestra como semana.
+const canonSemana = n => Number(n) === 15 ? 14 : Number(n);
+const etiquetaSemana = n => canonSemana(n) === PROYECTO_FINAL
+    ? "PROYECTO FINAL"
+    : canonSemana(n) === 14 ? "SEMANAS 14 Y 15" : "SEMANA " + pad(n);
+
+const temasMongoDB = [
+    ["Fundamentos NoSQL y MongoDB", "Fundamentos_NoSQL_MongoDB"],
+    ["Modelado JSON y BSON", "Modelado_JSON_BSON"],
+    ["Operaciones CRUD", "Operaciones_CRUD"],
+    ["Consultas, filtros y operadores", "Consultas_Filtros_Operadores"],
+    ["Diseño de esquemas de datos", "Diseno_Esquemas_Datos"],
+    ["Índices y optimización", "Indices_Optimizacion"],
+    ["Fundamentos de agregación", "Fundamentos_Agregacion"],
+    ["Agregaciones avanzadas", "Agregaciones_Avanzadas"],
+    ["Integración Backend con MongoDB", "Integracion_Backend_MongoDB"],
+    ["Servicios Web y CRUD", "Servicios_Web_CRUD"],
+    ["Validación y seguridad", "Validacion_Seguridad"],
+    ["Optimización, pruebas y documentación", "Optimizacion_Pruebas_Documentacion"]
+];
 
 const filegroups = [
     ["Arquitectura física del almacenamiento","Arquitectura_fisica_del_almacenamiento"],
@@ -303,7 +325,7 @@ const UNIDADES = [
     {
         n:"IV",activa:true,estado:"EN CURSO",
         titulo:"Monitoreo, Optimización del Rendimiento y Proyecto Final",
-        desc:"SQL Server Profiler, fundamentos del tuning, procesamiento de consultas, medición del rendimiento y documentación del proyecto final SIGIPMET.",
+        desc:"SQL Server Profiler, tuning y rendimiento, MongoDB y NoSQL, y evidencias del proyecto final SIGIPMET.",
         semanas:[
             semana(13,"Monitoreo con SQL Server Profiler",[
                 A(1,"Actividad 1 · SQL Server Profiler",[
@@ -325,14 +347,22 @@ const UNIDADES = [
                     I("Infografía 03 · Medición del Rendimiento","Semana 14/Infografia_3_Medicion_del_Rendimiento.png")
                 ])
             ]),
-            semana(15,"Semana 15 · Evidencias pendientes"),
-            semana(16,"Proyecto Final · SIGIPMET",[
+            semana(16,"MongoDB y Bases de Datos NoSQL",
+                temasMongoDB.map(([titulo,archivo],i) => {
+                    const numero = pad(i+1);
+                    return A(i+1,"Tema "+numero+" · "+titulo,[
+                        P("Tema "+numero+" · "+titulo,"Semana 16/Tema_"+numero+"_"+archivo+".pdf"),
+                        I("Infografía "+numero+" · "+titulo,"Semana 16/Infografia_Tema_"+numero+"_"+archivo+".png")
+                    ]);
+                })
+            ),
+            semana(PROYECTO_FINAL,"Evidencias · SIGIPMET",[
                 A(1,"Proyecto Final · Entregables SIGIPMET",[
-                    P("Informe Final SIGIPMET","Semana 16/SIGIPMET_Informe_Final.pdf"),
-                    P("Manual Técnico SIGIPMET","Semana 16/SIGIPMET_Manual_Tecnico.pdf"),
-                    P("Plan de Pruebas SIGIPMET","Semana 16/SIGIPMET_Plan_de_Pruebas.pdf"),
-                    P("Anexo de Evidencias SIGIPMET","Semana 16/SIGIPMET_Anexo_Evidencias.pdf"),
-                    P("Presentación SIGIPMET","Semana 16/SIGIPMET_Presentacion.pdf")
+                    P("Informe Final SIGIPMET",CARPETA_PROYECTO_FINAL+"SIGIPMET_Informe_Final.pdf"),
+                    P("Manual Técnico SIGIPMET",CARPETA_PROYECTO_FINAL+"SIGIPMET_Manual_Tecnico.pdf"),
+                    P("Plan de Pruebas SIGIPMET",CARPETA_PROYECTO_FINAL+"SIGIPMET_Plan_de_Pruebas.pdf"),
+                    P("Anexo de Evidencias SIGIPMET",CARPETA_PROYECTO_FINAL+"SIGIPMET_Anexo_Evidencias.pdf"),
+                    P("Presentación SIGIPMET",CARPETA_PROYECTO_FINAL+"SIGIPMET_Presentacion.pdf")
                 ])
             ])
         ]
@@ -345,10 +375,11 @@ function itemHTML([t,k,x],lb) {
     return '<button type="button" class="act-item" data-kind="'+esc(k)+'" data-target="'+esc(x)+'" data-title="'+esc(t)+'" data-week="'+esc(lb)+'"><i class="fa-solid '+(k==="pdf"?"fa-file-pdf":"fa-image")+'"></i>'+esc(t)+'</button>';
 }
 function semanaHTML(s) {
-    const lb="SEMANA "+pad(s.n), tiene=!!(s.pdf||s.acts.length);
+    const lb=etiquetaSemana(s.n), tiene=!!(s.pdf||s.acts.length);
+    const badge=s.n===PROYECTO_FINAL?"PF":s.n===14?"14–15":pad(s.n);
     const pdf=s.pdf?itemHTML(["Ver PDF de la semana","pdf",s.pdf],lb).replace('class="act-item"','class="act-item pdf-main"'):"";
     const acts=s.acts.map(a=>'<div class="act-box"'+(a.numero!==null?' data-act="'+a.numero+'"':'')+'><h5><i class="fa-solid fa-folder"></i>'+esc(a.t)+'</h5>'+a.items.map(i=>itemHTML(i,lb)).join("")+'</div>').join("");
-    return '<article class="week-card'+(tiene?"":" week-locked")+'" data-week-label="'+lb+'"><div class="week-card-main"><div class="week-number">'+pad(s.n)+'</div><div class="week-content"><span>'+lb+'</span><h3>'+esc(s.titulo)+'</h3></div></div><div class="wk-body">'+(tiene?pdf+acts:'<div class="wk-empty">Sin evidencias registradas todavía.</div>')+'</div></article>';
+    return '<article class="week-card'+(tiene?"":" week-locked")+'" data-week-label="'+lb+'" data-week-key="'+s.n+'"><div class="week-card-main"><div class="week-number'+(s.n===14?" combined":"")+'">'+badge+'</div><div class="week-content"><span>'+lb+'</span><h3>'+esc(s.titulo)+'</h3></div></div><div class="wk-body">'+(tiene?pdf+acts:'<div class="wk-empty">Sin evidencias registradas todavía.</div>')+'</div></article>';
 }
 function unidadHTML(u) {
     const material=u.material?'<div class="material-card" tabindex="0" role="button" data-kind="pdf" data-target="'+esc(u.material.pdf)+'" data-title="'+esc(u.material.t)+'" data-week="MATERIAL DE LECTURA"><div class="material-icon"><i class="fa-solid fa-book-open"></i></div><div class="material-content"><span>UNIDAD '+u.n+' · TEORÍA DE APOYO</span><h3>'+esc(u.material.t)+'</h3></div></div>':"";
@@ -450,7 +481,7 @@ function nombreEvidencia(ev){
 }
 function abrirEvidenciaGuardada(id){
     const ev=EVID.get(String(id));if(!ev?.archivo)return;
-    const week="SEMANA "+pad(ev.semanaNumero),nombre=nombreEvidencia(ev);
+    const week=etiquetaSemana(ev.semanaNumero),nombre=nombreEvidencia(ev);
     if(ev.tipo==="pdf"){abrirPdf("",ev.titulo,week);currentBlobUrl=URL.createObjectURL(dataUrlABlob(ev.archivo));showPdf(currentBlobUrl,nombre)}
     else abrirImagen(ev.archivo,ev.titulo,week,nombre);
 }
@@ -465,10 +496,10 @@ async function integrarEvidencias(){
     document.querySelectorAll(".wk-body").forEach(b=>b.querySelectorAll("[data-ev],.act-box.dyn").forEach(e=>e.remove()));
     lista.forEach(ev=>{
         EVID.set(String(ev.id),ev);
-        const card=document.querySelector('.week-card[data-week-label="SEMANA '+pad(ev.semanaNumero)+'"]');
+        const card=document.querySelector('.week-card[data-week-key="'+canonSemana(ev.semanaNumero)+'"]');
         if(!card)return;
         const body=card.querySelector(".wk-body"),num=Number(ev.actividadNumero);
-        if(!Number.isInteger(num)||num<1||num>9)return;
+        if(!Number.isInteger(num)||num<1||num>12)return;
         let box=body.querySelector('.act-box[data-act="'+num+'"]');
         if(!box){box=document.createElement("div");box.className="act-box dyn";box.dataset.act=num;box.innerHTML='<h5><i class="fa-solid fa-folder"></i>Actividad '+num+'</h5>';const next=[...body.querySelectorAll(".act-box")].find(b=>Number(b.dataset.act)>num);body.insertBefore(box,next||null)}
         const b=document.createElement("button");b.type="button";b.className="act-item";b.dataset.ev=ev.id;
@@ -490,16 +521,17 @@ const chatWindow=$("chatWindow"),chatInput=$("chatInput"),chatMessages=$("chatMe
 $("chatToggle").onclick=()=>{chatWindow.classList.toggle("active");if(chatWindow.classList.contains("active"))chatInput.focus()};
 $("chatClose").onclick=()=>chatWindow.classList.remove("active");
 function addMessage(text,type){const m=document.createElement("div");m.className="message "+(type==="bot"?"bot-message":"user-message");if(type==="bot")m.innerHTML='<div class="message-label">RAKION AI</div>'+text;else m.textContent=text;chatMessages.appendChild(m);chatMessages.scrollTop=chatMessages.scrollHeight}
-function datosSemana(n){for(const u of UNIDADES){const s=u.semanas.find(w=>w.n===n);if(s)return{unidad:u,semana:s}}return null}
+function datosSemana(n){n=canonSemana(n);for(const u of UNIDADES){const s=u.semanas.find(w=>w.n===n);if(s)return{unidad:u,semana:s}}return null}
+const numerosCatalogo=()=>UNIDADES.flatMap(u=>u.semanas.map(s=>s.n));
 function listaEvidencias(n){
     const info=datosSemana(n);if(!info)return[];
     const r=[];
     if(info.semana.pdf)r.push({titulo:"PDF de la semana",tipo:"pdf",ruta:info.semana.pdf});
     for(const a of info.semana.acts)for(const [titulo,tipo,ruta] of a.items)r.push({titulo,tipo,ruta,actividad:a.t,numero:a.numero});
-    for(const ev of EVID.values())if(Number(ev.semanaNumero)===n&&ev.archivo)r.push({titulo:ev.titulo,tipo:ev.tipo==="pdf"?"pdf":"img",ruta:"",numero:Number(ev.actividadNumero),actividad:"Actividad "+ev.actividadNumero,id:ev.id});
+    for(const ev of EVID.values())if(canonSemana(ev.semanaNumero)===canonSemana(n)&&ev.archivo)r.push({titulo:ev.titulo,tipo:ev.tipo==="pdf"?"pdf":"img",ruta:"",numero:Number(ev.actividadNumero),actividad:"Actividad "+ev.actividadNumero,id:ev.id});
     return r.map((x,indice)=>({...x,indice}));
 }
-const botonSemana=n=>'<button type="button" class="rakion-action" data-rakion-week="'+n+'">↗ Ver semana '+n+'</button>';
+const botonSemana=n=>'<button type="button" class="rakion-action" data-rakion-week="'+canonSemana(n)+'">↗ Ver '+esc(etiquetaSemana(n).toLowerCase())+'</button>';
 const enlaceSeccion=(id,t)=>'<button type="button" class="rakion-action" data-rakion-section="'+id+'">↗ '+esc(t)+'</button>';
 function botonEvidencia(n,x){
     const ref=x.id!==undefined?'data-rakion-saved="'+esc(x.id)+'"':'data-rakion-file="'+n+':'+x.indice+'"';
@@ -511,7 +543,7 @@ const esInfografia=x=>x.tipo==="img"||normalizar(x.titulo).includes("infografia"
 function resumenSemana(n,mostrar=false){
     const info=datosSemana(n);if(!info)return"Esa semana no existe.";
     const a=listaEvidencias(n);
-    return '<strong>SEMANA '+pad(n)+' · UNIDAD '+info.unidad.n+'</strong><br>'+esc(info.semana.titulo)+'<br><br>'+
+    return '<strong>'+etiquetaSemana(n)+' · UNIDAD '+info.unidad.n+'</strong><br>'+esc(info.semana.titulo)+'<br><br>'+
         (a.length?a.length+' evidencias: '+a.filter(x=>x.tipo==="pdf").length+' PDF, '+a.filter(x=>x.tipo==="img").length+' imágenes y '+a.filter(x=>x.tipo==="sql").length+' SQL.':"Sin evidencias registradas todavía.")+
         (n===13?"<br>La infografía se encuentra en PDF.":"")+
         (info.semana.acts.length?"<br><br>"+info.semana.acts.map(x=>"• "+esc(x.t)).join("<br>"):"")+
@@ -519,22 +551,32 @@ function resumenSemana(n,mostrar=false){
 }
 function resumenUnidad(n){
     const u=UNIDADES.find(x=>x.n===n);if(!u)return"No encontré esa unidad.";
-    return '<strong>UNIDAD '+n+' · '+u.estado+'</strong><br>'+esc(u.titulo)+'<br><br>'+esc(u.desc)+'<br><br>'+u.semanas.map(s=>'• Semana '+s.n+': '+esc(s.titulo)+' '+botonSemana(s.n)).join("<br>");
+    return '<strong>UNIDAD '+n+' · '+u.estado+'</strong><br>'+esc(u.titulo)+'<br><br>'+esc(u.desc)+'<br><br>'+u.semanas.map(s=>'• '+etiquetaSemana(s.n)+': '+esc(s.titulo)+' '+botonSemana(s.n)).join("<br>");
 }
 function menuRakion(){
-    return '<strong>CENTRO DE AYUDA · RAKION AI</strong><br>Consulta las cuatro unidades, semanas 1–16, documentos e infografías.<br><br>'+
-        Array.from({length:16},(_,i)=>botonSemana(i+1)).join(" ")+
+    return '<strong>CENTRO DE AYUDA · RAKION AI</strong><br>Consulta las cuatro unidades, las semanas 1–16 y el proyecto final.<br><br>'+
+        numerosCatalogo().map(botonSemana).join(" ")+
         '<br><br>'+enlaceSeccion("trabajos","Todas las unidades")+' '+enlaceSeccion("contacto","Contacto")+
-        '<br><br><strong>Preguntas sugeridas:</strong><br>• Abre la infografía 8 de la semana 8<br>• Abre la actividad 4 de la semana 11<br>• ¿Qué es SQL Server Profiler?<br>• Descarga la infografía 3 de la semana 14<br>• Muéstrame los entregables de la semana 16<br>• Abre el informe final de SIGIPMET';
+        '<br><br><strong>Preguntas sugeridas:</strong><br>• Abre la infografía 8 de la semana 8<br>• Abre la actividad 4 de la semana 11<br>• ¿Qué es SQL Server Profiler?<br>• Descarga la infografía 3 de la semana 14<br>• Abre el tema 12 de la semana 16<br>• Muéstrame las evidencias del proyecto final<br>• Abre el informe final de SIGIPMET';
 }
 const TEMAS=[
     [/sql server profiler|profiler|trazas sql/,"SQL Server Profiler",13,"Permite observar eventos y analizar la actividad y duración de las consultas de SQL Server. La semana 13 incluye la actividad y su infografía PDF."],
     [/procesamiento de consultas|plan de ejecucion|optimizador/,"Procesamiento de consultas",14,"El motor analiza, optimiza y ejecuta consultas. Los planes de ejecución permiten identificar operaciones costosas."],
     [/medicion del rendimiento|statistics io|statistics time|lecturas logicas/,"Medición del rendimiento",14,"Compara duración, CPU y lecturas lógicas antes y después de un cambio, en condiciones equivalentes."],
     [/tuning|optimizacion del rendimiento|optimizacion del desempeno/,"Fundamentos del Tuning",14,"El tuning diagnostica y optimiza el rendimiento mediante mediciones y ajustes de consultas, índices y configuración."],
-    [/sigipmet|proyecto final/,"Proyecto Final SIGIPMET",16,"Consulta los cinco entregables: informe final, manual técnico, plan de pruebas, anexo de evidencias y presentación."],
+    [/sigipmet|proyecto final/,"Proyecto Final SIGIPMET",PROYECTO_FINAL,"Consulta los cinco entregables: informe final, manual técnico, plan de pruebas, anexo de evidencias y presentación."],
     [/crud|crear leer actualizar eliminar/,"CRUD",16,"Create, Read, Update y Delete son las operaciones de crear, consultar, actualizar y eliminar registros."],
-    [/mongodb|nosql/,"MongoDB",2,"MongoDB es un gestor NoSQL orientado a documentos, organizado en colecciones."],
+    [/json|bson|modelado de documentos/,"Modelado JSON y BSON",16,"MongoDB representa documentos en BSON y permite trabajar con datos similares a JSON, incluyendo objetos y arreglos."],
+    [/consultas.*filtros|filtros y operadores|operadores mongodb/,"Consultas, filtros y operadores",16,"Consulta documentos con filtros y operadores; revisa el tema 4 de MongoDB."],
+    [/diseno de esquemas de datos|esquemas mongodb/,"Diseño de esquemas de datos",16,"El diseño considera los patrones de acceso y la decisión entre documentos embebidos y referencias."],
+    [/indices y optimizacion|indices mongodb/,"Índices y optimización en MongoDB",16,"Los índices facilitan ciertas consultas; conviene validar el impacto con mediciones."],
+    [/agregaciones avanzadas|lookup|unwind/,"Agregaciones avanzadas",16,"Los pipelines pueden combinar etapas para transformar y relacionar documentos; revisa el tema 8."],
+    [/agregacion|aggregate|pipeline/,"Fundamentos de agregación",16,"Los pipelines procesan documentos en etapas como filtro, agrupación y proyección; revisa el tema 7."],
+    [/backend|integracion mongodb/,"Integración Backend con MongoDB",16,"El backend conecta la aplicación con MongoDB y gestiona operaciones y errores."],
+    [/servicios web|api rest/,"Servicios Web y CRUD",16,"Los servicios web exponen operaciones de consulta y modificación a través de una API."],
+    [/validacion y seguridad|validacion mongodb/,"Validación y seguridad",16,"Se aplican validación de datos, autenticación, autorización y protección de credenciales."],
+    [/optimizacion pruebas|pruebas y documentacion/,"Optimización, pruebas y documentación",16,"Conviene medir el desempeño, probar operaciones y documentar instalación y uso."],
+    [/mongodb|nosql/,"MongoDB",16,"MongoDB es un gestor NoSQL orientado a documentos, organizado en colecciones. La semana 16 reúne doce temas con documentos e infografías."],
     [/conectividad remota|configuracion de red|tcp ip/,"Conectividad SQL Server",9,"Se configura el acceso de red y se validan las conexiones autorizadas."],
     [/sql server agent|automatizacion de respaldo|modelos de recuperacion/,"Administración SQL Server",10,"La semana 10 incluye recuperación, seguridad, respaldos automatizados y monitoreo."],
     [/login|roles fijos|roles personalizados|grant|deny|revoke|autenticacion/,"Control de acceso",11,"GRANT concede permisos, DENY los deniega y REVOKE retira asignaciones de permisos."],
@@ -570,7 +612,7 @@ const SQL=[
     [/ver indices|listar indices|sys indexes/,"Consultar índices","SELECT name, type_desc, is_unique\nFROM sys.indexes\nWHERE object_id = OBJECT_ID('dbo.Ejemplo');",8],
     [/filegroup|grupo de archivos/,"Consultar filegroups","SELECT name, type_desc, is_default\nFROM sys.filegroups;",6]
 ];
-const STOP=new Set("abre abrir ver mostrar muestra muestrame busca buscar encuentra encontrar quiero necesito descargar descarga dame el la los las un una de del en para por favor semana sem actividad actividades archivo archivos documento documentos pdf pdfs infografia infografias evidencia evidencias entregable entregables numero nro que hay contiene".split(" "));
+const STOP=new Set("abre abrir ver mostrar muestra muestrame busca buscar encuentra encontrar quiero necesito descargar descarga dame el la los las un una de del en para por favor semana sem actividad actividades archivo archivos documento documentos pdf pdfs infografia infografias evidencia evidencias entregable entregables numero nro tema temas que hay contiene".split(" "));
 function buscar(q,items){
     const palabras=q.split(" ").filter(p=>p.length>2&&!STOP.has(p));
     if(!palabras.length)return[];
@@ -587,7 +629,8 @@ function getBotResponse(pregunta){
     if(/quien es rafael|quien es el autor|^rafael$/.test(q))return "Rafael Max Cajahuaringa Camasca, estudiante de Ingeniería de Sistemas y Computación en la UPLA.";
     if(/docente|profesor/.test(q))return "Mg. Raúl Enrique Fernández Bejarano.";
     if(/carrera|que estudia/.test(q))return "Ingeniería de Sistemas y Computación · UPLA.";
-    const wm=q.match(/\b(?:semana|sem)\s*0?([1-9]|1[0-6])\b/), n=wm?Number(wm[1]):null;
+    const wm=q.match(/\b(?:semanas?|sem)\s*0?([1-9]|1[0-6])\b/);
+    const n=/sigipmet|proyecto final/.test(q)?PROYECTO_FINAL:wm?canonSemana(wm[1]):null;
     const accion=/\b(abr\w*|ver|mostr\w*|muestr\w*|busc\w*|descarg\w*|quiero|necesito|dame)\b/.test(q);
     const concepto=/que es|que son|explica|concepto|como funciona/.test(q);
     const tema=TEMAS.find(x=>x[0].test(q));
@@ -595,36 +638,36 @@ function getBotResponse(pregunta){
         let a=listaEvidencias(n);
         if(!a.length)return resumenSemana(n);
         if(concepto&&tema&&tema[2]===n)return '<strong>'+tema[1]+'</strong><br>'+tema[3]+'<br>'+botonSemana(n);
-        const act=q.match(/\bactividad\s*0?([1-9])\b/);
+        const act=q.match(/\b(?:actividad|tema)\s*0?([1-9]|1[0-2])\b/);
         if(act)a=a.filter(x=>x.numero===Number(act[1]));
         if(/infografias?/.test(q))a=a.filter(esInfografia);
         else if(/\bpdfs?\b/.test(q))a=a.filter(x=>x.tipo==="pdf");
         else if(/manual(?:es)?/.test(q))a=a.filter(x=>normalizar(x.titulo).includes("manual"));
-        const num=q.match(/\b(?:infografia|manual|pdf|archivo)\s*(?:numero|nro|n|no)?\s*0?([1-9]|10)\b/);
+        const num=q.match(/\b(?:infografia|manual|pdf|archivo)\s*(?:numero|nro|n|no)?\s*0?([1-9]|1[0-9]|20)\b/);
         if(num){const k=Number(num[1]),x=a.find(v=>new RegExp("(?:infografia|manual)\\s*0?"+k+"\\b").test(normalizar(v.titulo)))||a[k-1];a=x?[x]:[]}
         if(!a.length)return "No encontré ese archivo o actividad.<br>"+botonSemana(n);
         const exactos=buscar(q,a);
         if(exactos.length&&(accion||/informe|presentacion|pruebas|anexo|manual/.test(q)))a=exactos;
-        if(accion||act||num||/infografia|pdf|manual|evidencia|entregable|archivo|documento|contenido|que hay|que contiene/.test(q))return '<strong>Semana '+n+' · '+a.length+' resultados</strong><br>'+listado(n,a)+'<br>'+botonSemana(n);
+        if(accion||act||num||/infografia|pdf|manual|evidencia|entregable|archivo|documento|tema|contenido|que hay|que contiene/.test(q))return '<strong>'+etiquetaSemana(n)+' · '+a.length+' resultados</strong><br>'+listado(n,a)+'<br>'+botonSemana(n);
         return resumenSemana(n);
     }
     const u=q.match(/\bunidad\s*(iv|iii|ii|i|[1-4])\b/);
     if(u)return resumenUnidad(({"1":"I","2":"II","3":"III","4":"IV"})[u[1]]||u[1].toUpperCase());
-    if(/todas las semanas|resumen general|cantidad|cuantas|cuantos|total/.test(q)&&/semana|evidencia|infografia|pdf|archivo/.test(q))return "<strong>RESUMEN GENERAL</strong><br>"+Array.from({length:16},(_,i)=>"Semana "+(i+1)+": "+listaEvidencias(i+1).length+" evidencias "+botonSemana(i+1)).join("<br>");
+    if(/todas las semanas|resumen general|cantidad|cuantas|cuantos|total/.test(q)&&/semana|evidencia|infografia|pdf|archivo/.test(q))return "<strong>RESUMEN GENERAL</strong><br>"+numerosCatalogo().map(n=>etiquetaSemana(n)+": "+listaEvidencias(n).length+" evidencias "+botonSemana(n)).join("<br>");
     if(/sql|ejemplo|sintaxis|codigo|como crear/.test(q)){const s=SQL.find(x=>x[0].test(q));if(s)return '<strong>'+s[1]+'</strong><pre class="rakion-code">'+esc(s[2])+'</pre>'+botonSemana(s[3])}
     if(accion){
-        let a=Array.from({length:16},(_,i)=>listaEvidencias(i+1).map(x=>({...x,semana:i+1}))).flat();
-        if(/sigipmet|proyecto final/.test(q))a=a.filter(x=>x.semana===16);
+        let a=numerosCatalogo().flatMap(n=>listaEvidencias(n).map(x=>({...x,semana:n})));
+        if(/sigipmet|proyecto final/.test(q))a=a.filter(x=>x.semana===PROYECTO_FINAL);
         if(/infografia/.test(q))a=a.filter(esInfografia);
         const r=buscar(q,a);
-        if(r.length)return '<strong>Archivos encontrados:</strong><br>'+r.slice(0,12).map(x=>'<div class="rakion-result"><span>Semana '+x.semana+' · '+esc(x.titulo)+'</span>'+botonEvidencia(x.semana,x)+'</div>').join("");
+        if(r.length)return '<strong>Archivos encontrados:</strong><br>'+r.slice(0,12).map(x=>'<div class="rakion-result"><span>'+etiquetaSemana(x.semana)+' · '+esc(x.titulo)+'</span>'+botonEvidencia(x.semana,x)+'</div>').join("");
         if(tema)return resumenSemana(tema[2],true);
     }
     if(tema)return '<strong>'+tema[1]+'</strong><br>'+tema[3]+'<br><br>'+botonSemana(tema[2]);
     return "No tengo una respuesta exacta. Soy un asistente local basado en el catálogo; no utilizo IA generativa externa.<br><br>"+menuRakion();
 }
 function irASemana(n){
-    const t=document.querySelector('.week-card[data-week-label="SEMANA '+pad(n)+'"]');if(!t)return;
+    const t=document.querySelector('.week-card[data-week-key="'+canonSemana(n)+'"]');if(!t)return;
     t.closest("details").open=true;chatWindow.classList.remove("active");t.scrollIntoView({behavior:"smooth",block:"start"});
     t.style.boxShadow="0 0 0 2px var(--cyan),0 0 22px rgba(0,229,255,.3)";setTimeout(()=>t.style.boxShadow="",2400);
 }
@@ -636,7 +679,7 @@ chatMessages.addEventListener("click",e=>{
     if(f){
         const dl=f.hasAttribute("data-rakion-download"),[n,i]=(dl?f.dataset.rakionDownload:f.dataset.rakionFile).split(":").map(Number),x=listaEvidencias(n)[i];if(!x)return;
         if(dl){descargar(encodeURI(x.ruta),nombreArchivo(x.ruta));return}
-        chatWindow.classList.remove("active");const week="SEMANA "+pad(n);
+        chatWindow.classList.remove("active");const week=etiquetaSemana(n);
         if(x.tipo==="img")abrirImagen(x.ruta,x.titulo,week);else if(x.tipo==="pdf")abrirPdf(x.ruta,x.titulo,week);else descargar(encodeURI(x.ruta),nombreArchivo(x.ruta));return;
     }
     const b=e.target.closest("[data-rakion-saved],[data-rakion-saved-download]");if(!b)return;
@@ -649,11 +692,12 @@ function sendQuestion(q){q=q.trim();if(!q)return;addMessage(q,"user");chatInput.
 $("chatForm").onsubmit=e=>{e.preventDefault();sendQuestion(chatInput.value)};
 const preguntas=[
     ["Inicio","Ir a inicio"],["Trabajos","Ir a trabajos"],["Contacto","Contacto"],
-    ...Array.from({length:16},(_,i)=>["Semana "+(i+1),"Mostrar evidencias semana "+(i+1)]),
+    ...numerosCatalogo().filter(n=>n!==PROYECTO_FINAL).map(n=>[n===14?"Semanas 14 y 15":"Semana "+n,"Mostrar evidencias semana "+n]),
+    ["Proyecto Final","Mostrar evidencias del proyecto final"],
     ["Manuales S5","Mostrar manuales semana 5"],["Infografías S8","Mostrar infografías semana 8"],
     ["SQL: tablas","Ejemplo SQL CREATE TABLE"],["SQL: índices","Ejemplo SQL CREATE INDEX"],["Filegroups","¿Qué es un filegroup?"],["Azure","¿Qué es Azure SQL?"],["Esquemas","¿Qué es un esquema lógico?"],["Índices","Diferencia entre clustered y nonclustered"],
     ["SQL Profiler","¿Qué es SQL Server Profiler?"],["Tuning","¿Qué es tuning?"],["Consultas","Explica procesamiento de consultas"],["Rendimiento","Explica medición del rendimiento"],
-    ["MongoDB","¿Qué es MongoDB?"],["CRUD","¿Qué es CRUD?"],["SIGIPMET","Mostrar entregables SIGIPMET"],
+    ["MongoDB","¿Qué es MongoDB?"],["CRUD","¿Qué es CRUD?"],["Temas MongoDB","Mostrar temas de la semana 16"],["SIGIPMET","Mostrar entregables SIGIPMET"],
     ["Informe final","Abre el informe final de SIGIPMET"],["Manual técnico","Abre el manual técnico de SIGIPMET"],
     ...["I","II","III","IV"].map(u=>["Unidad "+u,"Unidad "+u]),["Ayuda","Ayuda"]
 ];
